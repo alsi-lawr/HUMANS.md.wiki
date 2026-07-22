@@ -28,6 +28,6 @@ for governed repository work.
 - [Contributing](https://github.com/alsi-lawr/HUMANS.md/blob/master/CONTRIBUTING.md)
 - [Thesis](https://github.com/alsi-lawr/HUMANS.md/blob/master/HUMANS.md)
 
-The current release is [`v0.2.3`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.2.3).
+The current release is [`v0.3.0`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.3.0).
 Installable artifacts are generated in the
-[`humans-md-marketplace`](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.2.3).
+[`humans-md-marketplace`](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.3.0).
