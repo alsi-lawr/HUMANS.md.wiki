@@ -6,7 +6,7 @@ behaviour contract, then add either optional sibling as needed.
 ## Codex
 
 ```sh
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.3.0
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.2.3
 codex plugin add humans-md@humans-md
 
 # Optional siblings
@@ -23,16 +23,17 @@ multi-agent runtime, profiles, and role bindings. The compatible default is mult
 V2 only with Codex 0.145.0 or newer. The Casefile receipt is separate from the core contract
 receipt, and Casefile setup never replaces `AGENTS.md`.
 
-Casefile asks you to select the Codex implementation-writer model and reasoning effort when a new
-Casefile starts. See [Casefile Strategies and Writer Selection](Casefile-Strategies-and-Writer-Selection)
-for runtime compatibility, reselection, and read-only strategy inspection.
+Starting with 0.3.0, Casefile asks you to select the Codex implementation-writer model and reasoning
+effort when a new Casefile starts. See
+[Casefile Strategies and Writer Selection](Casefile-Strategies-and-Writer-Selection) for runtime
+compatibility, reselection, and read-only strategy inspection.
 
 The `coding` plugin has no setup transaction.
 
 ## Claude
 
 ```sh
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.3.0
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.2.3
 claude plugin install humans-md@humans-md --scope user
 
 # Optional siblings

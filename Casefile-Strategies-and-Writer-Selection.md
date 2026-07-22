@@ -1,7 +1,7 @@
 # Casefile strategies and writer selection
 
-Casefile records each human-selected phase preset unchanged in `strategy/<phase>.toml`. Version
-0.3.0 adds a separate `strategy/bindings.toml` record for one Casefile-wide Codex implementation
+Casefile records each human-selected phase preset unchanged in `strategy/<phase>.toml`. Starting
+with 0.3.0, a separate `strategy/bindings.toml` record stores one Casefile-wide Codex implementation
 writer choice. The binding changes only the implementation writer used by ticket-batch, pipeline,
 resume, and correction work. Root authority and every other delegated role keep the selected
 matrix's existing behavior.
