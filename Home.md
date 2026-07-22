@@ -21,12 +21,13 @@ for governed repository work.
 
 - [Installation and Setup](Installation-and-Setup)
 - [Casefile](Casefile)
+- [Casefile Strategies and Writer Selection](Casefile-Strategies-and-Writer-Selection)
 - [Research and Citation](Research-and-Citation)
 - [Casefile Design Record](Casefile-Design-Record)
 - [Skill Generator Forward Test](Skill-Generator-Forward-Test)
 - [Contributing](https://github.com/alsi-lawr/HUMANS.md/blob/master/CONTRIBUTING.md)
 - [Thesis](https://github.com/alsi-lawr/HUMANS.md/blob/master/HUMANS.md)
 
-The current release is [`v0.2.3`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.2.3).
+The current release is [`v0.3.0`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.3.0).
 Installable artifacts are generated in the
-[`humans-md-marketplace`](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.2.3).
+[`humans-md-marketplace`](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.3.0).

@@ -233,6 +233,10 @@ The portable core contains:
 
 Runtime-specific matrices and agent profiles live in vendor adapters, not in this portable core.
 
+For the governed strategy record, explicit Codex writer choice, binding states, and the terminal and
+browser inspection surfaces, see
+[Casefile Strategies and Writer Selection](Casefile-Strategies-and-Writer-Selection).
+
 ## Start a Casefile
 
 Invoke the installed `casefile` skill with a bounded investigation request:
