@@ -183,7 +183,9 @@ review flow accepts it.
 
 1. **Open the casefile.** Resolve the configured planning store, map the project namespace to its
    absolute source directory in `projects.toml`, validate the map, activate the investigation, and
-   provision its explicit delivery board before delegation.
+   provision its explicit delivery board before delegation. The board identity combines the
+   configured prefix and mapped investigation directory name; its canonical preview preserves
+   unchanged baseline diagnostics while refusing diagnostics introduced or changed by the write.
 2. **Select a strategy.** Enumerate compatible matrices for the current phase, explain their
    requirements, and wait for the human to choose. Copy and validate the exact selected matrix in
    the casefile.

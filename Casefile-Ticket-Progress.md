@@ -18,9 +18,11 @@ delivery state, including unknown work.
 From `v0.3.2`, new Casefiles receive one explicit `boards/delivery.toml` during startup. Explicitly
 consolidating an older investigation offers a separate preview and apply gate for the same board
 after its progress-log outcome. The board has one column for each canonical progress state and uses
-the activated project's prefix for its `<PREFIX>-delivery` identity. An exact existing default is a
-no-op; a different `delivery.toml` is preserved and refused rather than replaced. Older Casefiles
-that have not been consolidated continue to show the honest no-board state.
+the activated project's prefix and mapped investigation directory name for its
+`<PREFIX>-<INVESTIGATION-DIRECTORY>-delivery` identity. That identity remains unique when a project
+has multiple investigations. An exact existing default is a no-op; a different `delivery.toml` is
+preserved and refused rather than replaced. Older Casefiles that have not been consolidated
+continue to show the honest no-board state.
 
 Boards are read-only for delivery progress. Selecting a resolved card opens its existing ticket
 detail; it does not move the card or change status. Missing or ambiguous cards stay visible but do
@@ -43,8 +45,12 @@ other investigation. A valid existing log is a no-op. After either successful ou
 consolidation separately previews `boards/delivery.toml` and asks before applying it. Progress and
 board writes stay independent; Casefile does not add a transaction, rollback, or recovery journal.
 
-The selected investigation can be valid even when other planning-root diagnostics remain. Those
-diagnostics are reported as inherited context, not silently ignored or repaired.
+The selected investigation can be valid even when other planning-root diagnostics remain. The
+board preview compares against the exact pre-write baseline, so unchanged diagnostics are reported
+as inherited context without blocking the board write. Any diagnostic introduced or changed by the
+board request is refused, and the complete Store revision pins that baseline until apply. Canonical
+scan, check, and query output still reports the full Store diagnostics; nothing is silently ignored
+or repaired.
 
 ## Transitions and notes
 
