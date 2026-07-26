@@ -1,9 +1,30 @@
+## Start here
+
 - [Home](Home)
-- [Installation and Setup](Installation-and-Setup)
+- [Installation and setup](Installation-and-Setup)
+
+## Products
+
+- [humans-md](Humans-md)
 - [Casefile](Casefile)
-- [Casefile Ticket Progress](Casefile-Ticket-Progress)
-- [Casefile Strategies and Writer Selection](Casefile-Strategies-and-Writer-Selection)
-- [Research and Citation](Research-and-Citation)
-- [Casefile Design Record](Casefile-Design-Record)
-- [Skill Generator Forward Test](Skill-Generator-Forward-Test)
+- [coding](Coding)
+
+## Using Casefile
+
+- [Start and run a Casefile](Start-and-Run-a-Casefile)
+- [Choose a strategy and writer](Casefile-Strategies-and-Writer-Selection)
+- [Use the terminal workbench](Casefile-Terminal-Workbench)
+- [Use the browser workbench](Casefile-Browser-Workbench)
+- [Track ticket progress and boards](Casefile-Ticket-Progress)
+
+## Research
+
+- [Research and citation](Research-and-Citation)
+- [Casefile design record](Casefile-Design-Record)
+- [Skill-generator forward test](Skill-Generator-Forward-Test)
+
+## Project
+
 - [Contributing](https://github.com/alsi-lawr/HUMANS.md/blob/master/CONTRIBUTING.md)
+- [Source repository](https://github.com/alsi-lawr/HUMANS.md)
+- [Releases](https://github.com/alsi-lawr/HUMANS.md/releases)

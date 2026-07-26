@@ -8,26 +8,25 @@
 
 </div>
 
-HUMANS.md provides three independently installable plugins:
+Choose the product that fits the job. All three are independently installable from the same
+marketplace.
 
-- `humans-md` manages the standing `AGENTS.md` or `CLAUDE.md` contract;
-- `casefile` provides governed investigation, review, implementation, and closeout workflows;
-- `coding` provides reusable coding, Git, README, and skill-generation guidance.
+| I want to… | Start here |
+| --- | --- |
+| establish and recover a standing agent contract | [humans-md](Humans-md) |
+| take consequential repository work from investigation through review and closeout | [Casefile](Casefile) |
+| apply focused guidance for coding, Git, READMEs, or creating skills | [coding](Coding) |
 
-Start with [Installation and Setup](Installation-and-Setup), then use the [Casefile guide](Casefile)
-for governed repository work.
+## Start in two steps
 
-## Documentation
+1. [Install the plugin or plugins you need](Installation-and-Setup).
+2. Follow the selected product page. For a first governed task, use [Start and run a
+   Casefile](Start-and-Run-a-Casefile).
 
-- [Installation and Setup](Installation-and-Setup)
-- [Casefile](Casefile)
-- [Casefile Strategies and Writer Selection](Casefile-Strategies-and-Writer-Selection)
-- [Research and Citation](Research-and-Citation)
-- [Casefile Design Record](Casefile-Design-Record)
-- [Skill Generator Forward Test](Skill-Generator-Forward-Test)
-- [Contributing](https://github.com/alsi-lawr/HUMANS.md/blob/master/CONTRIBUTING.md)
-- [Thesis](https://github.com/alsi-lawr/HUMANS.md/blob/master/HUMANS.md)
+The current published release is
+[`v0.3.4`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.3.4). Generated installable
+packages are available in the
+[`humans-md` marketplace at v0.3.4](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.3.4).
 
-The current release is [`v0.3.1`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.3.1).
-Installable artifacts are generated in the
-[`humans-md-marketplace`](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.3.1).
+Research, design records, and citations are collected under [Research and
+citation](Research-and-Citation); they are useful context, not a prerequisite for normal use.
