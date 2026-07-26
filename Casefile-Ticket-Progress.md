@@ -18,9 +18,11 @@ delivery state, including unknown work.
 From `v0.3.2`, new Casefiles receive one explicit `boards/delivery.toml` during startup. Explicitly
 consolidating an older investigation offers a separate preview and apply gate for the same board
 after its progress-log outcome. The board has one column for each canonical progress state and uses
-the activated project's prefix and mapped investigation directory name for its
-`<PREFIX>-<INVESTIGATION-DIRECTORY>-delivery` identity. That identity remains unique when a project
-has multiple investigations. An exact existing default is a no-op; a different `delivery.toml` is
+the activated project's prefix and final mapped investigation directory name for its
+`<PREFIX>-<FINAL-MAPPED-DIRECTORY>-delivery` identity. If multiple activated mappings in one project
+share that final directory name, startup and consolidation refuse before board preview or apply
+until the mapping collision is resolved; neither target is written. Casefile does not hash the name
+or rescope board identities. An exact existing default is a no-op; a different `delivery.toml` is
 preserved and refused rather than replaced. Older Casefiles that have not been consolidated
 continue to show the honest no-board state.
 
