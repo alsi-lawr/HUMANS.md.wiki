@@ -37,7 +37,11 @@ CASEFILE_BIN="$casefile_bin" CASEFILE_ROOT="$store" CASEFILE_INDEX="$scratch/bro
   nix run "$viset_root" -- capture "$wiki_root/captures/browser-board.lua"
 mv "$wiki_root/captures/browser-workbench.png" "$scratch/browser/browser-workbench.png"
 
-export CASEFILE_BIN="$casefile_bin" CASEFILE_ROOT="$store"
+cat > "$scratch/tui/launch-casefile.sh" <<EOF
+#!/usr/bin/env bash
+exec "$casefile_bin" --root "$store" tui
+EOF
+chmod 700 "$scratch/tui/launch-casefile.sh"
 (
   cd "$scratch/tui"
   nix shell nixpkgs#ttyd nixpkgs#chromium --command "$scratch/vhs" --capture-mode=record "$wiki_root/captures/terminal-workbench.tape"

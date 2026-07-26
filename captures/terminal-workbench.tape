@@ -5,7 +5,7 @@ Set FontSize 18
 Set TypingSpeed 15ms
 Output terminal-workbench.webp
 
-Type "$CASEFILE_BIN --root $CASEFILE_ROOT tui"
+Type "./launch-casefile.sh"
 Enter
 Wait+Screen@20s /CASEFILE/
 Sleep 1s
