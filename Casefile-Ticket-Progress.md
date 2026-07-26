@@ -23,8 +23,8 @@ the activated project's prefix and final mapped investigation directory name for
 share that final directory name, startup and consolidation refuse before board preview or apply
 until the mapping collision is resolved; neither target is written. Casefile does not hash the name
 or rescope board identities. An exact existing default is a no-op; a different `delivery.toml` is
-preserved and refused rather than replaced. Older Casefiles that have not been consolidated
-continue to show the honest no-board state.
+preserved and refused rather than replaced. Older Casefiles that have not been consolidated continue
+to show the honest no-board state.
 
 Boards are read-only for delivery progress. Selecting a resolved card opens its existing ticket
 detail; it does not move the card or change status. Missing or ambiguous cards stay visible but do
@@ -43,13 +43,13 @@ waits for an explicit apply decision.
 
 Applying that preview creates only an absent empty log with `schema_version = 1`. It does not add
 one history entry per ticket, infer historical progress, alter ticket disposition, or change any
-other investigation. A valid existing log is a no-op. After either successful outcome,
-consolidation separately previews `boards/delivery.toml` and asks before applying it. Progress and
-board writes stay independent; Casefile does not add a transaction, rollback, or recovery journal.
+other investigation. A valid existing log is a no-op. After either successful outcome, consolidation
+separately previews `boards/delivery.toml` and asks before applying it. Progress and board writes
+stay independent; Casefile does not add a transaction, rollback, or recovery journal.
 
-The selected investigation can be valid even when other planning-root diagnostics remain. The
-board preview compares against the exact pre-write baseline, so unchanged diagnostics are reported
-as inherited context without blocking the board write. Any diagnostic introduced or changed by the
+The selected investigation can be valid even when other planning-root diagnostics remain. The board
+preview compares against the exact pre-write baseline, so unchanged diagnostics are reported as
+inherited context without blocking the board write. Any diagnostic introduced or changed by the
 board request is refused, and the complete Store revision pins that baseline until apply. Canonical
 scan, check, and query output still reports the full Store diagnostics; nothing is silently ignored
 or repaired.
@@ -90,4 +90,5 @@ implementation, closeout, strategy switching, and generic validation use their o
 
 For script, validation, package, and contributor details, see
 [CONTRIBUTING.md](https://github.com/alsi-lawr/HUMANS.md/blob/master/CONTRIBUTING.md). The source
-script is [`transition-ticket-progress.py`](https://github.com/alsi-lawr/HUMANS.md/blob/master/casefile/casefile-workflow/scripts/transition-ticket-progress.py).
+script is
+[`transition-ticket-progress.py`](https://github.com/alsi-lawr/HUMANS.md/blob/master/casefile/casefile-workflow/scripts/transition-ticket-progress.py).
