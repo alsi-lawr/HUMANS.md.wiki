@@ -15,7 +15,7 @@ workbench. Boards show the columns declared by that investigation. Existing boar
 ticket disposition; a board declared with `status_source = "progress"` shows accepted tickets by
 delivery state, including unknown work.
 
-From `v0.3.2`, new Casefiles receive one explicit `boards/delivery.toml` during startup. Explicitly
+Casefile v0.3.2 gives new Casefiles one explicit `boards/delivery.toml` during startup. Explicitly
 consolidating an older investigation offers a separate preview and apply gate for the same board
 after its progress-log outcome. The board has one column for each canonical progress state and uses
 the activated project's prefix and final mapped investigation directory name for its
@@ -31,8 +31,8 @@ detail; it does not move the card or change status. Missing or ambiguous cards s
 not open the wrong ticket. Loading, stale, query-failure, invalid-log, no-board, and empty-board
 states are shown explicitly rather than replaced with an empty result.
 
-Progress is changed only through the governed transition script described below. There is no
-drag-and-drop or browser/TUI progress editor in `v0.3.1`.
+Boards do not edit progress. Every progress change remains owned by the governed transition script
+described below; there is no drag-and-drop or browser/TUI progress editor.
 
 ## Explicit migration
 

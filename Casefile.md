@@ -55,6 +55,25 @@ Source build, test, architecture, and CI instructions belong in
 - `casefile-consolidate` handles an explicitly selected investigation's progress migration or
   malformed-log repair, then separately offers its canonical delivery board.
 
+## Default delivery boards
+
+Casefile v0.3.2 provisions an explicit `boards/delivery.toml` during startup, after activation and
+before delegation. Explicit consolidation offers the same board after its separate progress-log
+outcome. Both paths use the canonical preview/apply writer and never change tickets or progress.
+
+The board identity is `<PREFIX>-<FINAL-MAPPED-DIRECTORY>-delivery`. That identity must resolve to
+exactly one activated investigation in the project. If two mappings share the same final directory
+name, startup and consolidation refuse before board preview or apply until the mapping collision is
+resolved; neither target is written, and Casefile does not hash or rescope the identity.
+
+An exact existing default board is a no-op. A different target, unsafe path, stale preview, or
+diagnostic introduced by the board request is refused. Unchanged diagnostics elsewhere in the
+planning Store remain visible but do not block the valid board write; the complete Store revision
+still pins the saved preview through apply.
+
+The terminal and browser Boards views are read-only. Ticket delivery state remains owned by the
+governed progress-transition script.
+
 ## Lifecycle
 
 ```mermaid
@@ -183,12 +202,7 @@ review flow accepts it.
 
 1. **Open the casefile.** Resolve the configured planning store, map the project namespace to its
    absolute source directory in `projects.toml`, validate the map, activate the investigation, and
-   provision its explicit delivery board before delegation. The board identity combines the
-   configured prefix and final mapped investigation directory name. If another activated mapping in
-   that project shares the final name, provisioning refuses before preview or apply until the
-   mapping collision is resolved; it does not hash or rescope the identity and writes neither target.
-   Otherwise, canonical preview preserves unchanged baseline diagnostics while refusing diagnostics
-   introduced or changed by the write.
+   provision its explicit delivery board under the rules above before delegation.
 2. **Select a strategy.** Enumerate compatible matrices for the current phase, explain their
    requirements, and wait for the human to choose. Copy and validate the exact selected matrix in
    the casefile.
