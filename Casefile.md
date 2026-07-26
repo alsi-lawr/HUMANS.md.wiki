@@ -53,7 +53,7 @@ Source build, test, architecture, and CI instructions belong in
 - `casefile-switch` changes strategy without losing work or root authority.
 - `casefile-close` promotes resolved evidence and reports what remains.
 - `casefile-consolidate` handles an explicitly selected investigation's progress migration or
-  malformed-log repair.
+  malformed-log repair, then separately offers its canonical delivery board.
 
 ## Lifecycle
 
@@ -182,8 +182,8 @@ review flow accepts it.
 ## How it works
 
 1. **Open the casefile.** Resolve the configured planning store, map the project namespace to its
-   absolute source directory in `projects.toml`, and validate the map before creating project
-   records.
+   absolute source directory in `projects.toml`, validate the map, activate the investigation, and
+   provision its explicit delivery board before delegation.
 2. **Select a strategy.** Enumerate compatible matrices for the current phase, explain their
    requirements, and wait for the human to choose. Copy and validate the exact selected matrix in
    the casefile.
@@ -220,6 +220,8 @@ projects/<project>/investigations/<date>-<slug>/
   tickets/{provisional,accepted,rejected}/
   decision-log/
   evidence/
+  boards/delivery.toml
+  progress/log.toml
   review/
   implementation-plan/
 ```

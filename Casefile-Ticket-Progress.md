@@ -15,6 +15,13 @@ workbench. Boards show the columns declared by that investigation. Existing boar
 ticket disposition; a board declared with `status_source = "progress"` shows accepted tickets by
 delivery state, including unknown work.
 
+From `v0.3.2`, new Casefiles receive one explicit `boards/delivery.toml` during startup. Explicitly
+consolidating an older investigation offers a separate preview and apply gate for the same board
+after its progress-log outcome. The board has one column for each canonical progress state and uses
+the activated project's prefix for its `<PREFIX>-delivery` identity. An exact existing default is a
+no-op; a different `delivery.toml` is preserved and refused rather than replaced. Older Casefiles
+that have not been consolidated continue to show the honest no-board state.
+
 Boards are read-only for delivery progress. Selecting a resolved card opens its existing ticket
 detail; it does not move the card or change status. Missing or ambiguous cards stay visible but do
 not open the wrong ticket. Loading, stale, query-failure, invalid-log, no-board, and empty-board
@@ -32,7 +39,9 @@ waits for an explicit apply decision.
 
 Applying that preview creates only an absent empty log with `schema_version = 1`. It does not add
 one history entry per ticket, infer historical progress, alter ticket disposition, or change any
-other investigation. A valid existing log is a no-op.
+other investigation. A valid existing log is a no-op. After either successful outcome,
+consolidation separately previews `boards/delivery.toml` and asks before applying it. Progress and
+board writes stay independent; Casefile does not add a transaction, rollback, or recovery journal.
 
 The selected investigation can be valid even when other planning-root diagnostics remain. Those
 diagnostics are reported as inherited context, not silently ignored or repaired.
@@ -48,6 +57,11 @@ changed. Exact retries are safe; conflicting operation-ID reuse is rejected.
 Deviation and quirk notes use the same script and do not change the ticket state. Record a note when
 the real workflow departed from the plan or a stage was not captured when it happened; do not invent
 or backfill history.
+
+Default-board setup uses the separate
+[`provision-delivery-board.py`](https://github.com/alsi-lawr/HUMANS.md/blob/master/casefile/casefile-workflow/scripts/provision-delivery-board.py)
+wrapper. It delegates rendering, validation, revision checks, and the one-file write to the
+canonical Casefile CLI. It does not read or change the progress log or tickets.
 
 ## Exact malformed-log repair
 
