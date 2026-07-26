@@ -53,7 +53,8 @@ Source build, test, architecture, and CI instructions belong in
 - `casefile-switch` changes strategy without losing work or root authority.
 - `casefile-close` promotes resolved evidence and reports what remains.
 - `casefile-consolidate` handles an explicitly selected investigation's progress migration or
-  malformed-log repair.
+  malformed-log repair. This skill and the Boards/progress surface are prospective for `v0.3.1`;
+  the current `v0.3.0` installation does not include them.
 
 ## Lifecycle
 

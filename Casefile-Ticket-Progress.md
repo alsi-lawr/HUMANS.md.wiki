@@ -1,5 +1,8 @@
 # Casefile ticket progress
 
+> **Prospective:** Boards, the progress log, and consolidation described here are prepared for
+> `v0.3.1`. The current `v0.3.0` installation does not include them yet.
+
 Casefile separates the review decision on a ticket from its delivery progress. Review disposition
 remains `provisional`, `accepted`, or `rejected`. Progress belongs to one selected investigation's
 `progress/log.toml` and can be `unknown`, `in_progress`, `in_review`, `verifying`, `blocked`, or
@@ -7,6 +10,21 @@ remains `provisional`, `accepted`, or `rejected`. Progress belongs to one select
 
 `unknown` is meaningful: an accepted ticket with no recorded progress derives as unknown. It is not
 a claim that work started or failed.
+
+## Boards
+
+Select an investigation, then open **Boards** in the browser workbench or press `6` in the terminal
+workbench. Boards show the columns declared by that investigation. Existing boards continue to use
+ticket disposition; a board declared with `status_source = "progress"` shows accepted tickets by
+delivery state, including unknown work.
+
+Boards are read-only for delivery progress. Selecting a resolved card opens its existing ticket
+detail; it does not move the card or change status. Missing or ambiguous cards stay visible but do
+not open the wrong ticket. Loading, stale, query-failure, invalid-log, no-board, and empty-board
+states are shown explicitly rather than replaced with an empty result.
+
+Progress is changed only through the governed transition script described below. There is no
+drag-and-drop or browser/TUI progress editor in `v0.3.1`.
 
 ## Explicit migration
 
@@ -21,6 +39,18 @@ other investigation. A valid existing log is a no-op.
 
 The selected investigation can be valid even when other planning-root diagnostics remain. Those
 diagnostics are reported as inherited context, not silently ignored or repaired.
+
+## Transitions and notes
+
+Every progress change uses
+[`transition-ticket-progress.py`](https://github.com/alsi-lawr/HUMANS.md/blob/master/casefile/casefile-workflow/scripts/transition-ticket-progress.py).
+It previews by default, saves one immutable operation outside the planning root, and applies only
+after an explicit decision. A transition asserts the current state and is rejected if the log has
+changed. Exact retries are safe; conflicting operation-ID reuse is rejected.
+
+Deviation and quirk notes use the same script and do not change the ticket state. Record a note when
+the real workflow departed from the plan or a stage was not captured when it happened; do not invent
+or backfill history.
 
 ## Exact malformed-log repair
 
