@@ -33,14 +33,14 @@ preview=".agent-workspace/casefile-progress/HMD-042-start.json"
 python "$script" --root "$CASEFILE_ROOT" --preview-file "$preview" \
   transition \
   --investigation projects/acme/investigations/20260726-fix-login \
-  --recorded-by alex --ticket HMD-042 --from unknown --to in_progress \
+  --recorded-by casefile-demo --ticket HMD-042 --from unknown --to in_progress \
   --operation-id hmd-042-start
 
 # Inspect the printed diff, then apply that same preview.
 python "$script" --root "$CASEFILE_ROOT" --preview-file "$preview" --apply \
   transition \
   --investigation projects/acme/investigations/20260726-fix-login \
-  --recorded-by alex --ticket HMD-042 --from unknown --to in_progress \
+  --recorded-by casefile-demo --ticket HMD-042 --from unknown --to in_progress \
   --operation-id hmd-042-start
 ```
 
@@ -54,7 +54,7 @@ Use the same script for a note; it does not move the ticket:
 ```sh
 python "$script" --root "$CASEFILE_ROOT" --preview-file "$preview" \
   note --investigation projects/acme/investigations/20260726-fix-login \
-  --recorded-by alex --ticket HMD-042 --category quirk \
+  --recorded-by casefile-demo --ticket HMD-042 --category quirk \
   --message "Staging lacked the expected browser fixture." --operation-id hmd-042-fixture-note
 ```
 
