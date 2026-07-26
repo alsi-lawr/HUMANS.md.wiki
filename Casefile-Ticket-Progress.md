@@ -1,94 +1,63 @@
-# Casefile ticket progress
+# Track ticket progress and boards
 
-Casefile separates the review decision on a ticket from its delivery progress. Review disposition
-remains `provisional`, `accepted`, or `rejected`. Progress belongs to one selected investigation's
-`progress/log.toml` and can be `unknown`, `in_progress`, `in_review`, `verifying`, `blocked`, or
-`complete`.
+**Goal:** record delivery state without changing a ticket’s review disposition or hand-editing the
+planning Store.
 
-`unknown` is meaningful: an accepted ticket with no recorded progress derives as unknown. It is not
-a claim that work started or failed.
+A ticket remains `provisional`, `accepted`, or `rejected` through review. Delivery progress is a
+separate record in the selected investigation’s `progress/log.toml`:
 
-## Boards
+`unknown` · `in_progress` · `in_review` · `verifying` · `blocked` · `complete`
 
-Select an investigation, then open **Boards** in the browser workbench or press `6` in the terminal
-workbench. Boards show the columns declared by that investigation. Existing boards continue to use
-ticket disposition; a board declared with `status_source = "progress"` shows accepted tickets by
-delivery state, including unknown work.
+`unknown` is honest: an accepted ticket without a recorded transition is not assumed to have started.
 
-Casefile v0.3.2 gives new Casefiles one explicit `boards/delivery.toml` during startup. Explicitly
-consolidating an older investigation offers a separate preview and apply gate for the same board
-after its progress-log outcome. The board has one column for each canonical progress state and uses
-the activated project's prefix and final mapped investigation directory name for its
-`<PREFIX>-<FINAL-MAPPED-DIRECTORY>-delivery` identity. If multiple activated mappings in one project
-share that final directory name, startup and consolidation refuse before board preview or apply
-until the mapping collision is resolved; neither target is written. Casefile does not hash the name
-or rescope board identities. An exact existing default is a no-op; a different `delivery.toml` is
-preserved and refused rather than replaced. Older Casefiles that have not been consolidated continue
-to show the honest no-board state.
+## Inspect progress
 
-Boards are read-only for delivery progress. Selecting a resolved card opens its existing ticket
-detail; it does not move the card or change status. Missing or ambiguous cards stay visible but do
-not open the wrong ticket. Loading, stale, query-failure, invalid-log, no-board, and empty-board
-states are shown explicitly rather than replaced with an empty result.
+Open **Boards** in the [terminal](Casefile-Terminal-Workbench) or
+[browser](Casefile-Browser-Workbench) workbench. These views are read-only. A progress board groups
+accepted tickets by the state recorded in the log; a selected card opens its existing ticket detail.
 
-Boards do not edit progress. Every progress change remains owned by the governed transition script
-described below; there is no drag-and-drop or browser/TUI progress editor.
+A new Casefile receives an explicit delivery board. For an older investigation, use
+`casefile-consolidate` to preview and explicitly adopt the progress log and default board. It does
+not infer historical activity or rewrite tickets.
 
-## Explicit migration
+## Change progress with the packaged script
 
-Use `casefile-consolidate` only when you explicitly want to adopt the progress log for a selected,
-activated Casefile investigation. It first shows a non-mutating preview of the exact target, valid
-accepted tickets that will derive as unknown, proposed empty log, scoped diagnostics, and diff. It
-waits for an explicit apply decision.
+The transition script is the **only supported progress writer**. It previews first, saves the
+immutable preview outside the planning Store, and applies that exact preview only after your
+explicit decision.
 
-Applying that preview creates only an absent empty log with `schema_version = 1`. It does not add
-one history entry per ticket, infer historical progress, alter ticket disposition, or change any
-other investigation. A valid existing log is a no-op. After either successful outcome, consolidation
-separately previews `boards/delivery.toml` and asks before applying it. Progress and board writes
-stay independent; Casefile does not add a transaction, rollback, or recovery journal.
+```sh
+script=/path/to/casefile-workflow/scripts/transition-ticket-progress.py
+preview=".agent-workspace/casefile-progress/HMD-042-start.json"
 
-The selected investigation can be valid even when other planning-root diagnostics remain. The board
-preview compares against the exact pre-write baseline, so unchanged diagnostics are reported as
-inherited context without blocking the board write. Any diagnostic introduced or changed by the
-board request is refused, and the complete Store revision pins that baseline until apply. Canonical
-scan, check, and query output still reports the full Store diagnostics; nothing is silently ignored
-or repaired.
+python "$script" --root "$CASEFILE_ROOT" --preview-file "$preview" \
+  transition \
+  --investigation projects/acme/investigations/20260726-fix-login \
+  --recorded-by alex --ticket HMD-042 --from unknown --to in_progress \
+  --operation-id hmd-042-start
 
-## Transitions and notes
+# Inspect the printed diff, then apply that same preview.
+python "$script" --root "$CASEFILE_ROOT" --preview-file "$preview" --apply \
+  transition \
+  --investigation projects/acme/investigations/20260726-fix-login \
+  --recorded-by alex --ticket HMD-042 --from unknown --to in_progress \
+  --operation-id hmd-042-start
+```
 
-Every progress change uses
-[`transition-ticket-progress.py`](https://github.com/alsi-lawr/HUMANS.md/blob/master/casefile/casefile-workflow/scripts/transition-ticket-progress.py).
-It previews by default, saves one immutable operation outside the planning root, and applies only
-after an explicit decision. A transition asserts the current state and is rejected if the log has
-changed. Exact retries are safe; conflicting operation-ID reuse is rejected.
+The script rejects a changed log, conflicting operation-ID reuse, and invalid state assertions.
+Exact retries are safe. Keep previews outside the planning Store—task scratch is a good place.
 
-Deviation and quirk notes use the same script and do not change the ticket state. Record a note when
-the real workflow departed from the plan or a stage was not captured when it happened; do not invent
-or backfill history.
+## Record a deviation or quirk
 
-Default-board setup uses the separate
-[`provision-delivery-board.py`](https://github.com/alsi-lawr/HUMANS.md/blob/master/casefile/casefile-workflow/scripts/provision-delivery-board.py)
-wrapper. It delegates rendering, validation, revision checks, and the one-file write to the
-canonical Casefile CLI. It does not read or change the progress log or tickets.
+Use the same script for a note; it does not move the ticket:
 
-## Exact malformed-log repair
+```sh
+python "$script" --root "$CASEFILE_ROOT" --preview-file "$preview" \
+  note --investigation projects/acme/investigations/20260726-fix-login \
+  --recorded-by alex --ticket HMD-042 --category quirk \
+  --message "Staging lacked the expected browser fixture." --operation-id hmd-042-fixture-note
+```
 
-If the progress log is malformed, provide the exact replacement content. Consolidation does not
-guess a corrected state or reconstruct history. It copies the original log bytes into the current
-task's `.agent-workspace/<session-id>/` scratch directory using a SHA-256 content-hash filename,
-shows the full replacement preview, and waits for an explicit apply decision.
-
-The canonical progress writer atomically replaces only that one log and validates the result. The
-backup remains in task scratch until closeout. If the target changed after preview, the repair stops
-for a new preview; it never merges changes or makes a direct file edit.
-
-## Limits
-
-This feature does not convert old Casefile layouts, rewrite ticket or plan records, infer missing
-history, or provide a general planning cleanup tool. Ordinary Casefile setup, investigation, review,
-implementation, closeout, strategy switching, and generic validation use their own skills.
-
-For script, validation, package, and contributor details, see
-[CONTRIBUTING.md](https://github.com/alsi-lawr/HUMANS.md/blob/master/CONTRIBUTING.md). The source
-script is
-[`transition-ticket-progress.py`](https://github.com/alsi-lawr/HUMANS.md/blob/master/casefile/casefile-workflow/scripts/transition-ticket-progress.py).
+Do not backfill invented history or edit `progress/log.toml` by hand. For malformed-log repair,
+consolidation, and the exact schema, use the packaged workflow and the
+[source script](https://github.com/alsi-lawr/HUMANS.md/blob/v0.3.4/casefile/casefile-workflow/scripts/transition-ticket-progress.py).
