@@ -1,8 +1,5 @@
 # Casefile ticket progress
 
-> **Prospective:** Boards, the progress log, and consolidation described here are prepared for
-> `v0.3.1`. The current `v0.3.0` installation does not include them yet.
-
 Casefile separates the review decision on a ticket from its delivery progress. Review disposition
 remains `provisional`, `accepted`, or `rejected`. Progress belongs to one selected investigation's
 `progress/log.toml` and can be `unknown`, `in_progress`, `in_review`, `verifying`, `blocked`, or

@@ -6,7 +6,7 @@ behaviour contract, then add either optional sibling as needed.
 ## Codex
 
 ```sh
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.3.0
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.3.1
 codex plugin add humans-md@humans-md
 
 # Optional siblings
@@ -33,7 +33,7 @@ The `coding` plugin has no setup transaction.
 ## Claude
 
 ```sh
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.3.0
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.3.1
 claude plugin install humans-md@humans-md --scope user
 
 # Optional siblings
