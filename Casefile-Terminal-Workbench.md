@@ -29,7 +29,8 @@ The short animation below opens the same v0.3.4 workbench, visits **Strategies**
 
 ![Animated terminal capture that opens Casefile, visits Strategies, then shows the populated Delivery board.](assets/casefile/terminal-workbench.webp)
 
-The capture uses the public demonstration Store described in [capture provenance](captures/README).
+The capture uses the public demonstration Store described with the
+[capture provenance and scripts](https://github.com/alsi-lawr/HUMANS.md/tree/master/casefile/captures).
 To change delivery state, leave the workbench and use the
 [packaged progress-transition script](Casefile-Ticket-Progress)—there is no terminal drag-and-drop
 or editor.

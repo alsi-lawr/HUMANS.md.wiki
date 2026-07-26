@@ -23,7 +23,8 @@ writer bindings, and it does not change progress; progress remains script-only.
 
 The capture is a real v0.3.4 browser workbench against the same disposable Store as the terminal
 view. It deliberately includes multiple recorded states, not an Unknown-only workaround. The public
-fixture, pinned tools, and regeneration command are in [capture provenance](captures/README).
+fixture, pinned tools, and regeneration command are in the
+[capture provenance and scripts](https://github.com/alsi-lawr/HUMANS.md/tree/master/casefile/captures).
 
 For the supported way to update those states, use
 [ticket progress and boards](Casefile-Ticket-Progress). Refresh the browser after an approved script
