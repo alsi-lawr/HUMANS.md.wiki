@@ -12,8 +12,13 @@ require_clean_checkout() {
 }
 
 require_session_scratch() {
-  local source_root=$1 scratch=$2 workspace session
-  workspace=$(realpath -e "$source_root/.agent-workspace")
+  local source_root=$1 scratch=$2 workspace_input workspace session
+  workspace_input="$source_root/.agent-workspace"
+  [[ ! -L "$workspace_input" ]] || fail "workspace root must not be a symlink: $workspace_input"
+  mkdir -p "$workspace_input"
+  [[ -d "$workspace_input" && ! -L "$workspace_input" ]] || fail "workspace root is not a directory: $workspace_input"
+  workspace=$(realpath -e "$workspace_input")
+  [[ "$workspace" == "$source_root/.agent-workspace" ]] || fail "workspace root escapes source: $workspace_input"
   scratch=$(realpath -m "$scratch")
   [[ "$scratch" == "$workspace"/* ]] || fail "scratch must be under $workspace/<session>"
   session=${scratch#"$workspace/"}
@@ -27,6 +32,7 @@ fi
 
 if [[ $# -eq 3 && "$1" == "--check-scratch" ]]; then
   require_session_scratch "$2" "$3"
+  mkdir -p "$(realpath -m "$3")"
   exit 0
 fi
 
