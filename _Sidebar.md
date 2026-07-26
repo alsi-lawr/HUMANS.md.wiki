@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Installation and Setup](Installation-and-Setup)
 - [Casefile](Casefile)
+- [Casefile Ticket Progress](Casefile-Ticket-Progress)
 - [Casefile Strategies and Writer Selection](Casefile-Strategies-and-Writer-Selection)
 - [Research and Citation](Research-and-Citation)
 - [Casefile Design Record](Casefile-Design-Record)

@@ -52,6 +52,8 @@ Source build, test, architecture, and CI instructions belong in
 - `casefile-implement` selects serial batches or a bounded implementation pipeline.
 - `casefile-switch` changes strategy without losing work or root authority.
 - `casefile-close` promotes resolved evidence and reports what remains.
+- `casefile-consolidate` handles an explicitly selected investigation's progress migration or
+  malformed-log repair.
 
 ## Lifecycle
 
@@ -232,6 +234,9 @@ The portable core contains:
   for deterministic project-map and strategy-transition checks.
 
 Runtime-specific matrices and agent profiles live in vendor adapters, not in this portable core.
+
+For delivery-progress states, explicit migration, exact-log repair, and unsupported legacy layouts,
+see [Casefile Ticket Progress](Casefile-Ticket-Progress).
 
 For the governed strategy record, explicit Codex writer choice, binding states, and the terminal and
 browser inspection surfaces, see
