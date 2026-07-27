@@ -30,6 +30,61 @@ claude plugin install casefile@humans-md --scope user
 claude plugin install coding@humans-md --scope user
 ```
 
+## Upgrading from 0.3.4
+
+Version 0.4.0 changes how Casefile becomes available to the host. The 0.3.4 package installed the
+workflow and Codex model integration but did not ship or register a Casefile MCP executable. Version
+0.4.0 ships native executables and registers one only after the owning Casefile setup succeeds.
+Updating the marketplace and plugin alone is therefore not a complete Casefile upgrade.
+
+If the marketplace was added at the pinned `v0.3.4` ref, replace that marketplace snapshot with the
+new pinned ref, then reinstall or update each plugin you already use:
+
+### Codex
+
+```sh
+codex plugin marketplace remove humans-md
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.0
+
+# Repeat only for plugins you already use
+codex plugin add humans-md@humans-md
+codex plugin add casefile@humans-md
+codex plugin add coding@humans-md
+```
+
+### Claude
+
+```sh
+claude plugin marketplace remove humans-md
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.0
+
+# Repeat only for plugins you already use
+claude plugin update humans-md@humans-md --scope user
+claude plugin update casefile@humans-md --scope user
+claude plugin update coding@humans-md --scope user
+```
+
+Then complete the product-specific upgrade:
+
+- **Casefile on Codex:** do not run the 0.3.4 uninstall first unless you intend to remove the
+  integration. Keeping its receipt lets 0.4.0 perform the owned upgrade. Invoke
+  `casefile-codex-setup`, select one explicit absolute activated planning Store, retain the installed
+  V1 or V2 multi-agent generation, review the complete preview, and apply it. Setup verifies and
+  installs the matching bundled executable side-by-side before switching the MCP binding. Restart
+  Codex after it succeeds.
+- **Casefile on Claude:** 0.3.4 had no Casefile setup transaction. Invoke the new
+  `casefile-claude-setup`, select one explicit absolute activated planning Store, review the complete
+  preview, and apply it as a fresh binding. Restart Claude after it succeeds.
+- **Casefile planning data:** existing current-v1 records stay in place; this release does not
+  require Store conversion.
+- **humans-md:** rerun its owning `codex-setup` or `claude-setup` and review the contract update before
+  applying it.
+- **coding:** no setup transaction is required after the package update.
+
+If Casefile 0.3.4 was installed in Codex but never set up, treat 0.4.0 as a fresh Casefile setup. Do
+not manually copy an executable, edit the `casefile` MCP binding, or delete receipt state; the setup
+and uninstall skills own those paths and preserve unrelated plugins, marketplaces, and MCP servers.
+
 ## Run the setup that applies
 
 - **humans-md:** after installation, invoke `codex-setup` in Codex or `claude-setup` in Claude.
