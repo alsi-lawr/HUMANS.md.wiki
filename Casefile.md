@@ -37,6 +37,6 @@ optional CLI, and explains the planning Store that retains the record.
 
 The workbenches help inspect the durable record; they do not replace the governed workflow or make
 planning files editable by hand. The plugin's fixed-root local MCP server supplies typed Store
-queries and governed preview/apply operations. The optional CLI remains separate from plugin
-installation and is the human/recovery adapter—see [Installation and setup](Installation-and-Setup)
+queries and governed preview/apply operations through the setup-bound executable. Operator-facing
+CLI workbench and recovery use remains optional—see [Installation and setup](Installation-and-Setup)
 when you need it.
