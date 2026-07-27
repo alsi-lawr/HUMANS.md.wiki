@@ -32,15 +32,23 @@ claude plugin install coding@humans-md --scope user
 
 ## Upgrading from 0.3.4
 
-Version 0.4.0 changes how Casefile becomes available to the host. The 0.3.4 package installed the
-workflow and Codex model integration but did not ship or register a Casefile MCP executable. Version
-0.4.0 ships native executables and registers one only after the owning Casefile setup succeeds.
-Updating the marketplace and plugin alone is therefore not a complete Casefile upgrade.
+Version 0.4.0 changes how Casefile becomes available to the host. Casefile 0.3.4 installed workflow
+and Codex model integration but did not ship or register an MCP executable. Version 0.4.0 ships
+native executables and registers one only after its setup succeeds. Updating the marketplace and
+plugin alone is therefore not a complete Casefile upgrade.
 
-If the marketplace was added at the pinned `v0.3.4` ref, replace that marketplace snapshot with the
-new pinned ref, then reinstall or update each plugin you already use:
+### Codex: clean upgrade
 
-### Codex
+Casefile 0.3.4 configured agent definitions by their versioned plugin-cache paths. Installing the
+0.4.0 package removes that old cache version before the new setup can replace those paths, which
+causes missing-0.3.4-agent warnings if the integration is left active across the package swap.
+Avoid that gap by removing the old Casefile-owned integration before changing the marketplace ref:
+
+1. While the 0.3.4 marketplace and plugin are still present, invoke `casefile-codex-uninstall`.
+   Review its preview and apply it. This restores only Casefile-owned catalog, feature, profile, and
+   agent configuration, removes the old Casefile plugin, and preserves the marketplace, humans-md,
+   coding, and unrelated configuration. If Casefile was installed but never set up, skip this step.
+2. Replace the pinned marketplace snapshot and reinstall only the plugins you use:
 
 ```sh
 codex plugin marketplace remove humans-md
@@ -52,7 +60,48 @@ codex plugin add casefile@humans-md
 codex plugin add coding@humans-md
 ```
 
+3. Invoke the new `casefile-codex-setup`, select one explicit absolute activated planning Store and
+   V1 or V2, review the complete preview, and apply it. Setup verifies and installs the matching
+   bundled executable before registering the MCP binding. Restart Codex after it succeeds.
+4. If you updated humans-md, rerun its `codex-setup` and review the contract update before applying
+   it. Coding has no setup transaction.
+
+The uninstall-before-upgrade step removes the 0.3.4 integration receipt from active use, so the
+0.4.0 Casefile setup is a fresh binding. It does not remove or convert the selected planning Store.
+Existing current-v1 Casefile records stay in place.
+
+### Already switched and seeing warnings
+
+Warnings naming missing paths below
+`plugins/cache/humans-md/casefile/0.3.4/agents/` mean the 0.3.4 owned configuration survived after
+Codex activated the 0.4.0 package and pruned the old cache. They do not mean that planning data is
+missing.
+
+If `casefile-codex-setup` is available, invoke it immediately, retain the installed V1 or V2
+multi-agent generation, select the absolute activated planning Store, review the preview, and apply
+it. The receipt-aware 0.4.0 setup replaces the stale agent paths and the warnings stop after Codex
+restarts.
+
+If the warnings prevent the setup skill from loading, run the installed setup script directly. The
+following example preserves V1; change the option to `v2` only when the existing receipt used V2:
+
+```sh
+plugin_root="$HOME/.codex/plugins/cache/humans-md/casefile/0.4.0"
+python "$plugin_root/scripts/setup-codex.py" install \
+  --plugin-root "$plugin_root" \
+  --planning-root /absolute/path/to/activated-planning-store \
+  --multi-agent-version v1
+
+# After reviewing the preview, repeat the same command with --apply.
+```
+
+Do not manually delete the stale agent blocks or the receipt: setup owns their replacement and
+rollback.
+
 ### Claude
+
+Casefile 0.3.4 had no Claude Casefile setup transaction, so there are no old Casefile-owned agent
+paths to remove. Replace the pinned marketplace snapshot and update only the plugins you use:
 
 ```sh
 claude plugin marketplace remove humans-md
@@ -64,26 +113,9 @@ claude plugin update casefile@humans-md --scope user
 claude plugin update coding@humans-md --scope user
 ```
 
-Then complete the product-specific upgrade:
-
-- **Casefile on Codex:** do not run the 0.3.4 uninstall first unless you intend to remove the
-  integration. Keeping its receipt lets 0.4.0 perform the owned upgrade. Invoke
-  `casefile-codex-setup`, select one explicit absolute activated planning Store, retain the installed
-  V1 or V2 multi-agent generation, review the complete preview, and apply it. Setup verifies and
-  installs the matching bundled executable side-by-side before switching the MCP binding. Restart
-  Codex after it succeeds.
-- **Casefile on Claude:** 0.3.4 had no Casefile setup transaction. Invoke the new
-  `casefile-claude-setup`, select one explicit absolute activated planning Store, review the complete
-  preview, and apply it as a fresh binding. Restart Claude after it succeeds.
-- **Casefile planning data:** existing current-v1 records stay in place; this release does not
-  require Store conversion.
-- **humans-md:** rerun its owning `codex-setup` or `claude-setup` and review the contract update before
-  applying it.
-- **coding:** no setup transaction is required after the package update.
-
-If Casefile 0.3.4 was installed in Codex but never set up, treat 0.4.0 as a fresh Casefile setup. Do
-not manually copy an executable, edit the `casefile` MCP binding, or delete receipt state; the setup
-and uninstall skills own those paths and preserve unrelated plugins, marketplaces, and MCP servers.
+Then invoke `casefile-claude-setup`, select one explicit absolute activated planning Store, review
+the preview, and apply the fresh executable binding. Restart Claude after it succeeds. Rerun
+humans-md's `claude-setup` if that plugin was updated; coding needs no setup transaction.
 
 ## Run the setup that applies
 
