@@ -20,10 +20,12 @@ matrix into notes.
 
 ## Select the implementation writer
 
-Under Codex, Casefile reads the authenticated effective model catalog and the active multi-agent
-runtime, then offers only model/reasoning pairs it can actually resolve. Choose one in the structured
-prompt. The choice is stored separately in `strategy/bindings.toml` so it is visible without changing
-the selected implementation strategy.
+Under Codex, Casefile obtains authenticated availability and reasoning levels through the stable
+app-server protocol in a private configuration-free home, then combines that result with runtime
+selectors from the receipt-owned Casefile catalog. It does not use a debug model command or treat
+its own catalog as service evidence. Casefile offers only model/reasoning pairs it can actually
+resolve. Choose one in the structured prompt. The choice is stored separately in
+`strategy/bindings.toml` so it is visible without changing the selected implementation strategy.
 
 A recommendation is only a recommendation. If the stored pair becomes unavailable, Casefile stops
 and asks for a new choice; it never substitutes another model.

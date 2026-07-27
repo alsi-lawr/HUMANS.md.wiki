@@ -37,8 +37,9 @@ claude plugin install coding@humans-md --scope user
   `CLAUDE.md` contract and keeps recovery state; it does not configure Casefile.
 - **Casefile on Codex:** after installation, invoke `casefile-codex-setup` with one absolute
   activated planning Store. It binds the bundled executable as well as the selected model catalog,
-  multi-agent runtime, profiles, and roles. Review its plan before applying it. It never replaces
-  `AGENTS.md`.
+  multi-agent runtime, profiles, and roles. Model availability comes from Codex's supported
+  app-server protocol, not a debug command; Sol, Terra, Luna, and Spark must all be available.
+  Review its plan before applying it. It never replaces `AGENTS.md`.
 - **Casefile on Claude:** invoke `casefile-claude-setup` with one absolute activated planning Store
   and review its plan before applying it.
 - **coding on either host:** the installed package supplies its skills; no separate setup transaction
@@ -58,6 +59,13 @@ registers the exact absolute command and planning root. Unsupported hosts, inval
 artifacts, incompatible executables, and existing unowned `casefile` MCP bindings refuse before a
 durable binding is left behind. Upgrades install side-by-side before switching; uninstall removes
 only receipt-owned bindings and binaries.
+
+Codex model discovery runs in a private configuration-free home, so project configuration and the
+active Casefile-owned catalog cannot be mistaken for service availability. The app-server result
+must match the fresh Codex cache used to construct Casefile's catalog. Safe file authentication and
+environment API-key authentication are supported; keyring-only homes fail closed rather than
+copying home-derived credentials. Scheduled checks without authenticated discovery report that
+availability is unknown and leave drift issues untouched.
 
 MCP runtime startup uses `casefile mcp-package --planning-root <absolute-root>` directly and needs
 no Cargo, Rust, Python, Node, network, or `PATH` lookup. At the 0.4.0 candidate boundary, Codex
