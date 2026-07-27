@@ -21,6 +21,33 @@ Casefile does not turn this into a fixed autonomous chain. The agent handling th
 root orchestrator, and the workflow asks before choices that change authority, scope, compatibility,
 or public behaviour.
 
+## Lifecycle
+
+```mermaid
+flowchart TB
+    H[Human request] --> R[Root orchestrator]
+    R --> M[Map project and activate Casefile]
+    M --> SI{Human selects investigation strategy}
+    SI --> I[Read-only investigation]
+    I --> C[Evidence-backed candidates]
+    C --> T[Root reserves and disposes tickets]
+    T --> SR{Human selects review strategy}
+    SR --> V[Evidence-only ticket review]
+    V --> D{Root disposition}
+    D -->|Rejected| X[Rejected ticket with rationale]
+    D -->|Accepted| P[Dependency-safe implementation plan]
+    P --> SM{Human selects implementation strategy and writer}
+    SM --> W[Exclusive implementation writer]
+    W --> Q[Exact-commit review]
+    Q -->|Correction| W
+    Q --> F[Focused verification]
+    F -->|Correction| W
+    F -->|Accepted| O[Closeout and durable evidence]
+```
+
+The root retains authority throughout. Strategy selection changes the delegated shape, not who owns
+ticket disposition, consequential decisions, or closeout.
+
 ## Start the workflow
 
 Install the [Casefile plugin](Installation-and-Setup), then begin with [Start and run a

@@ -14,9 +14,132 @@ that exact preview. It does not silently fall back to another shape.
 - **Implementation:** use **Ticket batch** for serial, reviewed commits, or the bounded
   **Pipeline** only when the next ticket is independent and its write paths do not overlap.
 
-The selection is stored under `strategy/<phase>.toml`, alongside the request and tickets. For the
-full role graphs and constraints, read the exact record in either workbench rather than copying a
-matrix into notes.
+The selection is stored under `strategy/<phase>.toml`, alongside the request and tickets. The
+diagrams below summarize the role graphs; the selected record remains authoritative for exact
+limits, capabilities, and bindings.
+
+## Investigation strategy graphs
+
+```mermaid
+flowchart TB
+    CHOICE{Human-selected investigation strategy}
+
+    CHOICE --> SROOT
+    subgraph SOLO[Solo — no delegated worker]
+        SROOT[Root] --> SREAD[Investigate read-only]
+        SREAD --> STICKETS[Root reserves and disposes tickets]
+    end
+
+    CHOICE --> AROOT
+    subgraph ATOMIC[Atomic — one to six detectives]
+        AROOT[Root] --> A1[Detective 1]
+        AROOT --> A2[Detective 2]
+        AROOT --> AN[Detective N]
+        A1 --> AC[Candidate reports]
+        A2 --> AC
+        AN --> AC
+        AC --> AROOT
+    end
+
+    CHOICE --> TROOT
+    subgraph TREE[Inspector tree — depth two]
+        TROOT[Root] --> INS[One to three inspectors]
+        INS --> D1[Detective 1]
+        INS --> DN[Detective N]
+        D1 --> IC[Verified candidates]
+        DN --> IC
+        IC --> INS
+        INS --> TROOT
+    end
+```
+
+- **Solo** keeps investigation and disposition at the root for narrow, inseparable work.
+- **Atomic** assigns disjoint questions to independent detectives. Detectives cannot delegate.
+- **Inspector tree** gives inspectors bounded domains and permits them to delegate disjoint questions
+  to detectives. The root retains cross-domain duplicate and final ticket authority.
+
+All delegated investigation is source-read-only. Workers return candidates; the root alone reserves
+ticket identities and dispositions.
+
+## Review strategy graphs
+
+```mermaid
+flowchart TB
+    CHOICE{Human-selected review strategy}
+
+    CHOICE --> AROOT
+    subgraph ATOMIC[Atomic — one to six independent reviewers]
+        AROOT[Root] --> AR1[Atomic reviewer 1]
+        AROOT --> ARN[Atomic reviewer N]
+        AR1 --> AE[Independent review evidence]
+        ARN --> AE
+        AE --> AROOT
+    end
+
+    CHOICE --> DROOT
+    subgraph DIALOGUE[Dialogue — chair and challenger]
+        DROOT[Root] --> CH[Review chair]
+        CH --> CL[Challenger]
+        CL --> CH
+        CH --> DROOT
+    end
+
+    CHOICE --> TROOT
+    subgraph TWO_STAGE[Two-stage — primary plus verification]
+        TROOT[Root] --> PR[Atomic ticket reviewer]
+        PR --> VR[Verification reviewer]
+        VR --> TROOT
+    end
+
+    AROOT --> DISPOSITION[Root ticket disposition]
+    DROOT --> DISPOSITION
+    TROOT --> DISPOSITION
+```
+
+Reviewers write evidence only; they do not edit source or tickets. The root reconciles their reports
+and records the final accepted, rejected, or revised disposition.
+
+## Implementation strategy graphs
+
+```mermaid
+flowchart TB
+    CHOICE{Human-selected implementation strategy}
+
+    CHOICE --> BROOT
+    subgraph BATCH[Ticket batch — serial ticket flow]
+        BROOT[Root] --> BP[Record in_progress and resolve writer]
+        BP --> BW[Exclusive writer]
+        BW --> BC[Immutable ticket commit]
+        BC --> BR[Atomic commit review]
+        BR -->|Correction| BW
+        BR --> BV[Focused verification]
+        BV -->|Correction| BW
+        BV -->|Accepted| BD[Root completes ticket]
+        BD --> BN{Next ticket?}
+        BN -->|Yes| BP
+    end
+
+    CHOICE --> PROOT
+    subgraph PIPELINE[Pipeline — at most two active tickets]
+        PROOT[Root] --> PP[Record in_progress and resolve writer]
+        PP --> PW[Exclusive writer]
+        PW --> PC[Immutable ticket commit]
+        PC --> PR[Atomic commit review]
+        PR --> PV[Focused verification]
+        PC --> LA[Read-only look-ahead]
+        LA --> G{Next ticket independent and write-disjoint?}
+        G -->|Yes| NW[Writer may start next ticket]
+        G -->|No| WAIT[Wait for accepted review]
+        PR -->|Correction| PREEMPT[Correction preempts forward work]
+        PV -->|Correction| PREEMPT
+        PREEMPT --> PW
+        PV -->|Accepted| PD[Root completes reviewed ticket]
+    end
+```
+
+Both strategies use one exclusive writer for overlapping paths and the same exact-commit review plus
+focused-verification gates. The pipeline adds only bounded read-only look-ahead and, after explicit
+dependency and path checks, overlap with one next ticket. Corrections always take priority.
 
 ## Select the implementation writer
 
