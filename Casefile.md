@@ -36,7 +36,7 @@ flowchart TB
     V --> D{Root disposition}
     D -->|Rejected| X[Rejected ticket with rationale]
     D -->|Accepted| P[Dependency-safe implementation plan]
-    P --> SM{Human selects implementation strategy and writer}
+    P --> SM{Human selects one of three implementation strategies and a writer}
     SM --> W[Exclusive implementation writer]
     W --> Q[Exact-commit review]
     Q -->|Correction| W

@@ -24,8 +24,8 @@ A normal run is deliberately sequential:
 
 1. **Investigate.** Gather evidence and propose tickets; workers do not reserve or dispose tickets.
 2. **Review.** Choose a review shape, then accept, reject, or revise the proposed tickets.
-3. **Implement.** Choose ticket-batch or pipeline execution and an implementation writer where the
-   adapter supports it.
+3. **Implement.** Choose strict ticket-batch execution, ticket batch with read-only look-ahead, or
+   a bounded pipeline, then select an implementation writer where the adapter supports it.
 4. **Verify and close.** Review the immutable implementation commit, retain evidence, and reconcile
    the investigation.
 

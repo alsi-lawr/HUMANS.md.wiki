@@ -11,8 +11,9 @@ that exact preview. It does not silently fall back to another shape.
 - **Investigation:** use **Solo** for a narrow inseparable question, **Atomic** for independent
   questions, or an **Inspector tree** for bounded domains that need a coordinator.
 - **Review:** choose **Atomic**, **Dialogue**, or **Two-stage** review for the proposed tickets.
-- **Implementation:** use **Ticket batch** for serial, reviewed commits, or the bounded
-  **Pipeline** only when the next ticket is independent and its write paths do not overlap.
+- **Implementation:** use **Ticket batch** for strictly serial reviewed commits, **Ticket batch
+  with look-ahead** for the same serial writes plus one read-only next-ticket preflight, or the
+  bounded **Pipeline** only when the next ticket is independent and its write paths do not overlap.
 
 The selection is stored under `strategy/<phase>.toml`, alongside the request and tickets. The
 diagrams below summarize the role graphs; the selected record remains authoritative for exact
@@ -106,7 +107,7 @@ flowchart TB
     CHOICE{Human-selected implementation strategy}
 
     CHOICE --> BROOT
-    subgraph BATCH[Ticket batch — serial ticket flow]
+    subgraph BATCH[Ticket batch — serial, no next-ticket work]
         BROOT[Root] --> BP[Record in_progress and resolve writer]
         BP --> BW[Exclusive writer]
         BW --> BC[Immutable ticket commit]
@@ -119,16 +120,35 @@ flowchart TB
         BN -->|Yes| BP
     end
 
+    CHOICE --> LROOT
+    subgraph LOOKAHEAD[Ticket batch with look-ahead — serial writes, one read-only preflight]
+        LROOT[Root] --> LP[Record in_progress and resolve writer]
+        LP --> LW[Exclusive writer]
+        LW --> LC[Immutable ticket commit]
+        LW --> LA[Read-only preflight of next accepted ticket]
+        LA --> LE[Advisory paths, dependencies, risks, and checks]
+        LC --> LR[Atomic commit review]
+        LR -->|Correction| LW
+        LR --> LV[Focused verification]
+        LV -->|Correction| LW
+        LV -->|Accepted| LD[Root completes current ticket]
+        LE --> LG{Preflight still valid?}
+        LD --> LG
+        LG -->|Yes| LN[Root may assign next batch]
+        LG -->|No| LX[Discard or repeat preflight]
+        LN --> LP
+    end
+
     CHOICE --> PROOT
     subgraph PIPELINE[Pipeline — at most two active tickets]
         PROOT[Root] --> PP[Record in_progress and resolve writer]
         PP --> PW[Exclusive writer]
         PW --> PC[Immutable ticket commit]
+        PW --> PLA[Read-only look-ahead]
+        PLA --> G{Next ticket independent and write-disjoint?}
         PC --> PR[Atomic commit review]
         PR --> PV[Focused verification]
-        PC --> LA[Read-only look-ahead]
-        LA --> G{Next ticket independent and write-disjoint?}
-        G -->|Yes| NW[Writer may start next ticket]
+        G -->|Yes| NW[Writer may start next ticket during review]
         G -->|No| WAIT[Wait for accepted review]
         PR -->|Correction| PREEMPT[Correction preempts forward work]
         PV -->|Correction| PREEMPT
@@ -137,9 +157,11 @@ flowchart TB
     end
 ```
 
-Both strategies use one exclusive writer for overlapping paths and the same exact-commit review plus
-focused-verification gates. The pipeline adds only bounded read-only look-ahead and, after explicit
-dependency and path checks, overlap with one next ticket. Corrections always take priority.
+All three strategies use one exclusive writer for overlapping paths and the same exact-commit
+review plus focused-verification gates. Ticket batch performs no next-ticket work. Ticket batch with
+look-ahead preflights one upcoming accepted ticket read-only but keeps every write behind current-
+batch acceptance. Pipeline alone may overlap implementation of one independent, write-disjoint next
+ticket with current-ticket review. Corrections always take priority.
 
 ## Select the implementation writer
 
