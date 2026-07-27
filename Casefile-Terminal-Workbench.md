@@ -6,7 +6,7 @@ By default, the terminal workbench is observational: **Strategies**, **Boards**,
 read-only. Use it after the workflow has created an investigation, or to understand an existing one.
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.3.4#casefile -- --root "$CASEFILE_ROOT" tui
+nix run github:alsi-lawr/HUMANS.md/v0.4.0#casefile -- --root "$CASEFILE_ROOT" tui
 ```
 
 Choose a project and investigation, then use the numbered views:
@@ -20,7 +20,8 @@ selected board card remains in view as you move through longer boards.
 
 `e` can open the canonical preview/review/apply replacement flow for supported governed **tickets**,
 **epics**, and **boards**. It does not edit strategies or writer bindings, and it does not change
-progress: use the packaged script for every progress operation.
+progress: use the fixed-root Provider preview/apply path, or the CLI's explicit one-session recovery
+adapter when MCP is unavailable.
 
 ![Terminal Casefile workbench showing the demo Store's delivery board with In progress, In review, Verifying, Blocked, and Complete ticket columns.](assets/casefile/terminal-workbench.png)
 

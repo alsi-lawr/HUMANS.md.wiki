@@ -3,11 +3,12 @@
 **Goal:** turn a repository request into a reviewed, traceable piece of work without losing the
 human decisions behind it.
 
-| Surface | What it does |
-| --- | --- |
-| Casefile skills | Guide the governed workflow and ask for the decisions that need a human. |
-| Casefile CLI | Reads, validates, and displays the planning Store; it also exposes the narrowly scoped writers used by packaged scripts. |
-| Planning Store | Holds the durable request, decisions, tickets, strategy, evidence, boards, and progress log. |
+| Surface               | What it does                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Casefile skills       | Guide the governed workflow and ask for the decisions that need a human.                                                                       |
+| Casefile Provider/MCP | Exposes typed capability, query, preview, and apply operations over one fixed planning Store.                                                  |
+| Casefile CLI          | Reads and displays the Store and retains explicit human and recovery operations when MCP is unavailable or intentionally does not expose them. |
+| Planning Store        | Holds the durable request, decisions, tickets, strategy, evidence, boards, and progress log.                                                   |
 
 ## Start with the workflow
 
@@ -38,13 +39,19 @@ Set the root of your centralized planning Store before using the optional workbe
 
 ```sh
 export CASEFILE_ROOT="$HOME/dev/agent-planning"
-nix run github:alsi-lawr/HUMANS.md/v0.3.4#casefile -- --root "$CASEFILE_ROOT" check
+nix run github:alsi-lawr/HUMANS.md/v0.4.0#casefile -- --root "$CASEFILE_ROOT" check
 ```
 
 The CLI reads the Store and reports its diagnostics. The governed workflow creates the records under
 `projects/<project>/investigations/<date>-<slug>/`; see the
-[record layout](https://github.com/alsi-lawr/HUMANS.md/blob/v0.3.4/casefile/casefile-workflow/schemas/investigation-layout.md)
+[record layout](https://github.com/alsi-lawr/HUMANS.md/blob/v0.4.0/casefile/casefile-workflow/schemas/investigation-layout.md)
 when you need the schema, not as a starting checklist.
+
+Activated current-v1 Stores work in place; Casefile does not convert them. Unactivated, invalid,
+unsupported, and early legacy layouts are read-only or unsupported and receive diagnostics rather
+than automatic activation, repair, upgrade, or inferred history. For governed writes, the workflow
+shows the complete revision-pinned Provider preview and waits for explicit approval before applying
+that exact unchanged preview. Tool availability never counts as consent.
 
 ## Next steps
 

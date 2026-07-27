@@ -11,11 +11,11 @@
 Choose the product that fits the job. All three are independently installable from the same
 marketplace.
 
-| I want to… | Start here |
-| --- | --- |
-| establish and recover a standing agent contract | [humans-md](Humans-md) |
-| take consequential repository work from investigation through review and closeout | [Casefile](Casefile) |
-| apply focused guidance for coding, Git, READMEs, or creating skills | [coding](Coding) |
+| I want to…                                                                        | Start here             |
+| --------------------------------------------------------------------------------- | ---------------------- |
+| establish and recover a standing agent contract                                   | [humans-md](Humans-md) |
+| take consequential repository work from investigation through review and closeout | [Casefile](Casefile)   |
+| apply focused guidance for coding, Git, READMEs, or creating skills               | [coding](Coding)       |
 
 ## Start in two steps
 
@@ -24,9 +24,9 @@ marketplace.
    Casefile](Start-and-Run-a-Casefile).
 
 The current published release is
-[`v0.3.4`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.3.4). Generated installable
+[`v0.4.0`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.0). Generated installable
 packages are available in the
-[`humans-md` marketplace at v0.3.4](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.3.4).
+[`humans-md` marketplace at v0.4.0](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.4.0).
 
 Research, design records, and citations are collected under [Research and
 citation](Research-and-Citation); they are useful context, not a prerequisite for normal use.

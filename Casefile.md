@@ -32,9 +32,11 @@ optional CLI, and explains the planning Store that retains the record.
 - [Choose a strategy and writer](Casefile-Strategies-and-Writer-Selection) before delegation.
 - [Use the terminal workbench](Casefile-Terminal-Workbench) to inspect a Store from a terminal.
 - [Use the browser workbench](Casefile-Browser-Workbench) for the local browser view.
-- [Track ticket progress and boards](Casefile-Ticket-Progress) through the supported transition
-  script.
+- [Track ticket progress and boards](Casefile-Ticket-Progress) through the Provider preview/apply
+  boundary.
 
 The workbenches help inspect the durable record; they do not replace the governed workflow or make
-progress editable by hand. The optional CLI is separate from plugin installation—see [Installation
-and setup](Installation-and-Setup) when you need it.
+planning files editable by hand. The plugin's fixed-root local MCP server supplies typed Store
+queries and governed preview/apply operations. The optional CLI remains separate from plugin
+installation and is the human/recovery adapter—see [Installation and setup](Installation-and-Setup)
+when you need it.

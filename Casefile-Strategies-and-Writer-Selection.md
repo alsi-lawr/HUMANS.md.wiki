@@ -2,9 +2,9 @@
 
 **Goal:** choose the shape of work before delegation, then keep that choice inspectable.
 
-Strategies are **durable, read-only planning records** after selection. Casefile shows the compatible
-choices for the current phase and waits for a human choice; it does not silently fall back to another
-shape.
+Strategies are **durable governed planning records** after selection. Casefile shows compatible
+choices, creates the complete typed Provider preview, and waits for a human decision before applying
+that exact preview. It does not silently fall back to another shape.
 
 ## Choose the phase shape
 
@@ -33,12 +33,22 @@ and asks for a new choice; it never substitutes another model.
 Open **Strategies** in either workbench to see the selected matrices and writer binding:
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.3.4#casefile -- --root "$CASEFILE_ROOT" tui
+nix run github:alsi-lawr/HUMANS.md/v0.4.0#casefile -- --root "$CASEFILE_ROOT" tui
 ```
 
 In the terminal, press `5` for **Strategies**. In the browser, open the selected project and
 investigation, then choose **Strategies**. Both surfaces read the Store; neither edits strategies or
 bindings.
+
+Governed transitions create typed Store-visible transition records with deterministic identities;
+they add no backup or journal artifact. Writer-binding replacement derives whether work is inactive
+from canonical ticket progress: only `unknown` and `complete` permit replacement, while active,
+missing, malformed, conflicting, or unsupported progress refuses it. Every implementation or
+correction ticket must successfully reach `in_progress` before its writer is resolved.
+
+The separate `casefile scratch-strategy` command is only a bounded compatibility path for an
+explicit local target outside the configured Store. Its output is not governed planning state, is
+not visible through Provider/MCP capabilities, and must not be used to bypass governed switching.
 
 Next, learn the [terminal](Casefile-Terminal-Workbench) and
 [browser](Casefile-Browser-Workbench) views that make those records navigable.
