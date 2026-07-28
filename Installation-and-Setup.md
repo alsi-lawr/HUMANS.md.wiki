@@ -170,8 +170,11 @@ The executable advertises all 12 tools with explicit JSON `inputSchema` values t
 MCP `tools/list` response. In particular, queries are passed directly, preview operations use their
 documented `request`, `operation`, or `investigation` wrapper, and apply operations receive the
 matching preview tool's complete `structuredContent` under `preview`. Clients should not invent
-arguments from examples or pass only a preview ID. Restart the host after an upgrade so it discovers
-the new tool definitions instead of retaining an earlier session's cached schemas.
+arguments from examples or pass only a preview ID. Internal rendered and proposed byte buffers stay
+inside the live MCP session rather than appearing as JSON integer arrays; the public preview retains
+the request, target revision, diagnostics, and diff needed for review. Restart the host after an
+upgrade so it discovers the new tool definitions instead of retaining an earlier session's cached
+schemas.
 
 The stdio server may process snapshots, queries, and previews in parallel. Applies remain short,
 serialized writes and still require the exact externally approved preview. Freshness is enforced on

@@ -26,7 +26,8 @@ does not infer historical activity, convert legacy layouts, or rewrite tickets.
 The fixed-root MCP Provider is the governed progress path. Ask the workflow to call
 `casefile_preview_progress` with the exact investigation and transition operation. It must save and
 display the **complete** immutable preview outside the planning Store, including the target revision,
-proposed bytes, diagnostics, diff, replay material, and opaque preview identity. Only after explicit
+diagnostics, diff, replay material, and opaque preview identity. Internal proposed bytes remain in
+the live Provider session rather than being emitted as a JSON integer array. Only after explicit
 human approval may it pass that exact preview unchanged to `casefile_apply_progress` in the same MCP
 session.
 
