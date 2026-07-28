@@ -132,7 +132,10 @@ humans-md's `claude-setup` if that plugin was updated; coding needs no setup tra
   activated planning Store. It binds the bundled executable as well as the selected model catalog,
   multi-agent runtime, profiles, and roles. Model availability comes from Codex's supported
   app-server protocol, not a debug command; Sol, Terra, Luna, and Spark must all be available.
-  Review its plan before applying it. It never replaces `AGENTS.md`.
+  Review its plan before applying it. Setup reads, merges, and rewrites existing `[features]` and
+  `[agents]` tables, and uninstall removes only Casefile-owned keys and tables even when Codex has
+  inserted another table, such as `[marketplaces.humans-md]`, inside the managed region. It never
+  replaces `AGENTS.md`.
 - **Casefile on Claude:** invoke `casefile-claude-setup` with one absolute activated planning Store
   and review its plan before applying it.
 - **coding on either host:** the installed package supplies its skills; no separate setup transaction
