@@ -66,4 +66,6 @@ The workbenches help inspect the durable record; they do not replace the governe
 planning files editable by hand. The plugin's fixed-root local MCP server supplies typed Store
 queries and governed preview/apply operations through the setup-bound executable. Operator-facing
 CLI workbench and recovery use remains optional—see [Installation and setup](Installation-and-Setup)
-when you need it.
+when you need it. The server publishes exact input schemas through MCP discovery, permits
+independent reads and previews to overlap, and keeps approved writes target-conflict-safe without
+globally pinning unrelated Store work.

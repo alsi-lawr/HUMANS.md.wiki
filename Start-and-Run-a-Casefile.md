@@ -50,8 +50,9 @@ when you need the schema, not as a starting checklist.
 Activated current-v1 Stores work in place; Casefile does not convert them. Unactivated, invalid,
 unsupported, and early legacy layouts are read-only or unsupported and receive diagnostics rather
 than automatic activation, repair, upgrade, or inferred history. For governed writes, the workflow
-shows the complete revision-pinned Provider preview and waits for explicit approval before applying
-that exact unchanged preview. Tool availability never counts as consent.
+shows the complete target-pinned Provider preview and waits for explicit approval before applying
+that exact unchanged preview. A change to that target invalidates the preview; unrelated Store work
+does not. Tool availability never counts as consent.
 
 ## Next steps
 

@@ -190,8 +190,10 @@ bindings.
 Governed transitions create typed Store-visible transition records with deterministic identities;
 they add no backup or journal artifact. Writer-binding replacement derives whether work is inactive
 from canonical ticket progress: only `unknown` and `complete` permit replacement, while active,
-missing, malformed, conflicting, or unsupported progress refuses it. Every implementation or
-correction ticket must successfully reach `in_progress` before its writer is resolved.
+missing, malformed, conflicting, or unsupported progress refuses it. A new investigation may create
+its initial binding before tickets exist when its canonical progress log exists and is empty. Every
+later implementation or correction ticket must successfully reach `in_progress` before its writer
+is resolved.
 
 The separate `casefile scratch-strategy` command is only a bounded compatibility path for an
 explicit local target outside the configured Store. Its output is not governed planning state, is

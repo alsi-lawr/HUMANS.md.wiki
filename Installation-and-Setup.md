@@ -37,6 +37,12 @@ and Codex model integration but did not ship or register an MCP executable. Vers
 native executables and registers one only after its setup succeeds. Updating the marketplace and
 plugin alone is therefore not a complete Casefile upgrade.
 
+The amended 0.4.0 MCP surface also publishes exact tool input schemas, serves independent reads and
+previews concurrently, and checks preview freshness at the changed target rather than pinning the
+whole Store. Unrelated planning work therefore does not invalidate a saved preview; a concurrent
+change to the same target still does. Initial Codex writer selection is permitted before tickets
+exist when the new investigation already has its canonical empty progress log.
+
 ### Codex: clean upgrade
 
 Casefile 0.3.4 configured agent definitions by their versioned plugin-cache paths. Installing the
@@ -159,6 +165,18 @@ no Cargo, Rust, Python, Node, network, or `PATH` lookup. At the 0.4.0 candidate 
 0.145.0 and Claude Code 2.1.217 had no direct marketplace OS/architecture selector, so both packages
 carry all six binaries. Claude npm indirection was intentionally rejected to retain one symmetric
 release path; this is a dated compatibility concession rather than a permanent vendor claim.
+
+The executable advertises all 12 tools with explicit JSON `inputSchema` values through the standard
+MCP `tools/list` response. In particular, queries are passed directly, preview operations use their
+documented `request`, `operation`, or `investigation` wrapper, and apply operations receive the
+matching preview tool's complete `structuredContent` under `preview`. Clients should not invent
+arguments from examples or pass only a preview ID. Restart the host after an upgrade so it discovers
+the new tool definitions instead of retaining an earlier session's cached schemas.
+
+The stdio server may process snapshots, queries, and previews in parallel. Applies remain short,
+serialized writes and still require the exact externally approved preview. Freshness is enforced on
+the target being changed, so unrelated Store changes may proceed without forcing every agent to
+repeat its preview.
 
 ## Optional Casefile CLI
 

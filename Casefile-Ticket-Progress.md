@@ -25,30 +25,39 @@ does not infer historical activity, convert legacy layouts, or rewrite tickets.
 
 The fixed-root MCP Provider is the governed progress path. Ask the workflow to call
 `casefile_preview_progress` with the exact investigation and transition operation. It must save and
-display the **complete** immutable preview outside the planning Store, including the Store revision,
+display the **complete** immutable preview outside the planning Store, including the target revision,
 proposed bytes, diagnostics, diff, replay material, and opaque preview identity. Only after explicit
 human approval may it pass that exact preview unchanged to `casefile_apply_progress` in the same MCP
 session.
 
-For example, the preview request for a transition contains the ticket's currently derived state and
-a stable operation identity:
+For example, the MCP arguments for a transition contain an `append` operation whose entry records
+the ticket's currently derived state and a stable identity:
 
 ```json
 {
-  "operation": "transition",
-  "investigation": "projects/acme/investigations/20260726-fix-login",
-  "ticket": "HMD-042",
-  "from": "unknown",
-  "to": "in_progress",
-  "recorded_by": "casefile-demo",
-  "operation_id": "hmd-042-start"
+  "operation": {
+    "operation": "append",
+    "investigation": "projects/acme/investigations/20260726-fix-login",
+    "entries": [
+      {
+        "kind": "transition",
+        "id": "hmd-042-start",
+        "recorded_at": "2026-07-28T10:00:00Z",
+        "recorded_by": "casefile-demo",
+        "ticket_id": "HMD-042",
+        "from": "unknown",
+        "to": "in_progress"
+      }
+    ]
+  }
 }
 ```
 
-The Provider rejects a stale Store or target, an altered or cross-session preview, conflicting
-operation-ID reuse, and an invalid state assertion without mutation. Replaying the original exact
-operation is idempotent. Notes use category `deviation` or `quirk` and do not move the ticket. Do not
-backfill stages that were not recorded when they happened.
+The Provider rejects a stale target, an altered or cross-session preview, conflicting operation-ID
+reuse, and an invalid state assertion without mutation. An unrelated Store change does not
+invalidate this target-specific preview. Replaying the original exact operation is idempotent. Notes
+use category `deviation` or `quirk` and do not move the ticket. Do not backfill stages that were not
+recorded when they happened.
 
 If MCP is unavailable, the optional CLI's `progress-session --request <operation.json>` command is
 the human recovery adapter. It keeps one Provider alive, prints the complete preview, and applies
