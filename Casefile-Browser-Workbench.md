@@ -8,7 +8,7 @@ read-only. It reads the records the governed workflow and packaged writers have 
 Start a loopback server from the released Casefile CLI:
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.4.0#casefile -- --root "$CASEFILE_ROOT" serve
+nix run github:alsi-lawr/HUMANS.md/v0.4.2#casefile -- --root "$CASEFILE_ROOT" serve
 ```
 
 Open the displayed `http://127.0.0.1:<port>/` address. Select a project, choose an investigation,

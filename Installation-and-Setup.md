@@ -2,7 +2,7 @@
 
 **Goal:** install only the plugins you need, then run the setup owned by that plugin.
 
-The published [`v0.4.0`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.0) marketplace
+The published [`v0.4.2`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.2) marketplace
 contains three independent plugins: [humans-md](Humans-md), [Casefile](Casefile), and [coding](Coding).
 Start with `humans-md` for the standing contract; add the others only when their jobs apply.
 
@@ -11,7 +11,7 @@ Start with `humans-md` for the standing contract; add the others only when their
 ### Codex
 
 ```sh
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.0
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.2
 codex plugin add humans-md@humans-md
 
 # Optional siblings
@@ -22,7 +22,7 @@ codex plugin add coding@humans-md
 ### Claude
 
 ```sh
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.0
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.2
 claude plugin install humans-md@humans-md --scope user
 
 # Optional siblings
@@ -37,16 +37,17 @@ and Codex model integration but did not ship or register an MCP executable. Vers
 native executables and registers one only after its setup succeeds. Updating the marketplace and
 plugin alone is therefore not a complete Casefile upgrade.
 
-The amended 0.4.0 MCP surface also publishes exact tool input schemas, serves independent reads and
-previews concurrently, and checks preview freshness at the changed target rather than pinning the
-whole Store. Unrelated planning work therefore does not invalidate a saved preview; a concurrent
-change to the same target still does. Initial Codex writer selection is permitted before tickets
+The 0.4.2 MCP surface publishes exact tool input schemas, serves independent reads and previews
+concurrently, and checks preview freshness at the changed target rather than pinning the whole
+Store. It retains exact previews internally, returns compact review envelopes, and applies by
+`preview_id`. Routine work no longer creates a second confirmation; a record request or atomic
+batch containing a deletion asks once. Initial Codex writer selection is permitted before tickets
 exist when the new investigation already has its canonical empty progress log.
 
 ### Codex: clean upgrade
 
 Casefile 0.3.4 configured agent definitions by their versioned plugin-cache paths. Installing the
-0.4.0 package removes that old cache version before the new setup can replace those paths, which
+0.4.2 package removes that old cache version before the new setup can replace those paths, which
 causes missing-0.3.4-agent warnings if the integration is left active across the package swap.
 Avoid that gap by removing the old Casefile-owned integration before changing the marketplace ref:
 
@@ -58,7 +59,7 @@ Avoid that gap by removing the old Casefile-owned integration before changing th
 
 ```sh
 codex plugin marketplace remove humans-md
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.0
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.2
 
 # Repeat only for plugins you already use
 codex plugin add humans-md@humans-md
@@ -67,32 +68,32 @@ codex plugin add coding@humans-md
 ```
 
 3. Invoke the new `casefile-codex-setup`, select one explicit absolute activated planning Store and
-   V1 or V2, review the complete preview, and apply it. Setup verifies and installs the matching
+   V1 or V2, review the setup preview, and apply it. Setup verifies and installs the matching
    bundled executable before registering the MCP binding. Restart Codex after it succeeds.
 4. If you updated humans-md, rerun its `codex-setup` and review the contract update before applying
    it. Coding has no setup transaction.
 
 The uninstall-before-upgrade step removes the 0.3.4 integration receipt from active use, so the
-0.4.0 Casefile setup is a fresh binding. It does not remove or convert the selected planning Store.
+0.4.2 Casefile setup is a fresh binding. It does not remove or convert the selected planning Store.
 Existing current-v1 Casefile records stay in place.
 
 ### Already switched and seeing warnings
 
 Warnings naming missing paths below
 `plugins/cache/humans-md/casefile/0.3.4/agents/` mean the 0.3.4 owned configuration survived after
-Codex activated the 0.4.0 package and pruned the old cache. They do not mean that planning data is
+Codex activated the newer package and pruned the old cache. They do not mean that planning data is
 missing.
 
 If `casefile-codex-setup` is available, invoke it immediately, retain the installed V1 or V2
 multi-agent generation, select the absolute activated planning Store, review the preview, and apply
-it. The receipt-aware 0.4.0 setup replaces the stale agent paths and the warnings stop after Codex
+it. The receipt-aware 0.4.2 setup replaces the stale agent paths and the warnings stop after Codex
 restarts.
 
 If the warnings prevent the setup skill from loading, run the installed setup script directly. The
 following example preserves V1; change the option to `v2` only when the existing receipt used V2:
 
 ```sh
-plugin_root="$HOME/.codex/plugins/cache/humans-md/casefile/0.4.0"
+plugin_root="$HOME/.codex/plugins/cache/humans-md/casefile/0.4.2"
 python "$plugin_root/scripts/setup-codex.py" install \
   --plugin-root "$plugin_root" \
   --planning-root /absolute/path/to/activated-planning-store \
@@ -111,7 +112,7 @@ paths to remove. Replace the pinned marketplace snapshot and update only the plu
 
 ```sh
 claude plugin marketplace remove humans-md
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.0
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.2
 
 # Repeat only for plugins you already use
 claude plugin update humans-md@humans-md --scope user
@@ -170,19 +171,18 @@ carry all six binaries. Claude npm indirection was intentionally rejected to ret
 release path; this is a dated compatibility concession rather than a permanent vendor claim.
 
 The executable advertises all 12 tools with explicit JSON `inputSchema` values through the standard
-MCP `tools/list` response. In particular, queries are passed directly, preview operations use their
-documented `request`, `operation`, or `investigation` wrapper, and apply operations receive the
-matching preview tool's complete `structuredContent` under `preview`. Clients should not invent
-arguments from examples or pass only a preview ID. Internal rendered and proposed byte buffers stay
-inside the live MCP session rather than appearing as JSON integer arrays; the public preview retains
-the request, target revision, diagnostics, and diff needed for review. Restart the host after an
-upgrade so it discovers the new tool definitions instead of retaining an earlier session's cached
+MCP `tools/list` response. Queries are passed directly; preview operations use their documented
+`request`, `operation`, or `investigation` wrapper; every apply operation accepts only
+`{"preview_id":"provider-preview-…"}`. The live MCP session retains the complete immutable preview.
+Its public review envelope contains the approval flag, operation counts and paths, diagnostics,
+no-op state, and diff size/hash without repeating ticket bodies or byte arrays. Restart the host
+after an upgrade so it discovers these definitions instead of retaining an earlier session's cached
 schemas.
 
 The stdio server may process snapshots, queries, and previews in parallel. Applies remain short,
-serialized writes and still require the exact externally approved preview. Freshness is enforced on
-the target being changed, so unrelated Store changes may proceed without forcing every agent to
-repeat its preview.
+serialized writes. Routine work applies without a separate confirmation; record deletions require
+one confirmation for the whole atomic request or batch. Freshness is enforced on each changed
+target, so unrelated Store changes may proceed without forcing every agent to repeat its preview.
 
 ## Optional Casefile CLI
 
@@ -192,7 +192,7 @@ remain optional operator-facing uses of the same CLI.
 With Nix available, run the released CLI without building the repository yourself:
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.4.0#casefile -- --help
+nix run github:alsi-lawr/HUMANS.md/v0.4.2#casefile -- --help
 ```
 
 For the normal workflow, start with [Start and run a Casefile](Start-and-Run-a-Casefile). That guide

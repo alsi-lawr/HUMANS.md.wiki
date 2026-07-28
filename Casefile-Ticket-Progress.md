@@ -24,12 +24,16 @@ does not infer historical activity, convert legacy layouts, or rewrite tickets.
 ## Change progress through the Provider
 
 The fixed-root MCP Provider is the governed progress path. Ask the workflow to call
-`casefile_preview_progress` with the exact investigation and transition operation. It must save and
-display the **complete** immutable preview outside the planning Store, including the target revision,
-diagnostics, diff, replay material, and opaque preview identity. Internal proposed bytes remain in
-the live Provider session rather than being emitted as a JSON integer array. Only after explicit
-human approval may it pass that exact preview unchanged to `casefile_apply_progress` in the same MCP
-session.
+`casefile_preview_progress` with the exact investigation and transition operation. The Provider
+retains the complete immutable preview and returns a compact review envelope containing
+`preview_id`, operation paths, diagnostics, no-op state, and diff size/hash. Apply that ID in the
+same MCP session:
+
+```json
+{"preview_id": "provider-preview-1"}
+```
+
+Progress is routine governed work and does not request a second confirmation.
 
 For example, the MCP arguments for a transition contain an `append` operation whose entry records
 the ticket's currently derived state and a stable identity:
@@ -54,17 +58,17 @@ the ticket's currently derived state and a stable identity:
 }
 ```
 
-The Provider rejects a stale target, an altered or cross-session preview, conflicting operation-ID
+The Provider rejects an unknown, expired, wrong-tool, or stale preview ID, conflicting operation-ID
 reuse, and an invalid state assertion without mutation. An unrelated Store change does not
 invalidate this target-specific preview. Replaying the original exact operation is idempotent. Notes
 use category `deviation` or `quirk` and do not move the ticket. Do not backfill stages that were not
 recorded when they happened.
 
 If MCP is unavailable, the optional CLI's `progress-session --request <operation.json>` command is
-the human recovery adapter. It keeps one Provider alive, prints the complete preview, and applies
-only after the operator types its exact preview ID. Malformed whole-log replacement is a separate
-recovery-only `progress-repair-preview` / `progress-repair-apply` path and is intentionally absent
-from MCP capabilities.
+the recovery adapter. It keeps one Provider alive, prints the complete preview, and applies it
+without a second prompt. Record-session deletions retain the exact-ID confirmation. Malformed
+whole-log replacement is a separate recovery-only `progress-repair-preview` /
+`progress-repair-apply` path and is intentionally absent from MCP capabilities.
 
 ## What was retired
 

@@ -3,8 +3,8 @@
 **Goal:** choose the shape of work before delegation, then keep that choice inspectable.
 
 Strategies are **durable governed planning records** after selection. Casefile shows compatible
-choices, creates the complete typed Provider preview, and waits for a human decision before applying
-that exact preview. It does not silently fall back to another shape.
+choices, creates the typed Provider preview, and applies the selected strategy by its preview ID
+without another confirmation. It does not silently fall back to another shape.
 
 ## Choose the phase shape
 
@@ -180,7 +180,7 @@ and asks for a new choice; it never substitutes another model.
 Open **Strategies** in either workbench to see the selected matrices and writer binding:
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.4.0#casefile -- --root "$CASEFILE_ROOT" tui
+nix run github:alsi-lawr/HUMANS.md/v0.4.2#casefile -- --root "$CASEFILE_ROOT" tui
 ```
 
 In the terminal, press `5` for **Strategies**. In the browser, open the selected project and

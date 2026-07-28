@@ -67,5 +67,6 @@ planning files editable by hand. The plugin's fixed-root local MCP server suppli
 queries and governed preview/apply operations through the setup-bound executable. Operator-facing
 CLI workbench and recovery use remains optional—see [Installation and setup](Installation-and-Setup)
 when you need it. The server publishes exact input schemas through MCP discovery, permits
-independent reads and previews to overlap, and keeps approved writes target-conflict-safe without
-globally pinning unrelated Store work.
+independent reads and previews to overlap, and keeps writes target-conflict-safe without globally
+pinning unrelated Store work. It retains exact previews in the live session, returns compact review
+envelopes, and applies them by `preview_id`; only record deletions request a separate confirmation.

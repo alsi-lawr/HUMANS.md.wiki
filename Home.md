@@ -24,9 +24,9 @@ marketplace.
    Casefile](Start-and-Run-a-Casefile).
 
 The current published release is
-[`v0.4.0`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.0). Generated installable
+[`v0.4.2`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.2). Generated installable
 packages are available in the
-[`humans-md` marketplace at v0.4.0](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.4.0).
+[`humans-md` marketplace at v0.4.2](https://github.com/alsi-lawr/humans-md-marketplace/tree/v0.4.2).
 
 Research, design records, and citations are collected under [Research and
 citation](Research-and-Citation); they are useful context, not a prerequisite for normal use.

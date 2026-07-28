@@ -39,20 +39,22 @@ Set the root of your centralized planning Store before using the optional workbe
 
 ```sh
 export CASEFILE_ROOT="$HOME/dev/agent-planning"
-nix run github:alsi-lawr/HUMANS.md/v0.4.0#casefile -- --root "$CASEFILE_ROOT" check
+nix run github:alsi-lawr/HUMANS.md/v0.4.2#casefile -- --root "$CASEFILE_ROOT" check
 ```
 
 The CLI reads the Store and reports its diagnostics. The governed workflow creates the records under
 `projects/<project>/investigations/<date>-<slug>/`; see the
-[record layout](https://github.com/alsi-lawr/HUMANS.md/blob/v0.4.0/casefile/casefile-workflow/schemas/investigation-layout.md)
+[record layout](https://github.com/alsi-lawr/HUMANS.md/blob/v0.4.2/casefile/casefile-workflow/schemas/investigation-layout.md)
 when you need the schema, not as a starting checklist.
 
 Activated current-v1 Stores work in place; Casefile does not convert them. Unactivated, invalid,
 unsupported, and early legacy layouts are read-only or unsupported and receive diagnostics rather
-than automatic activation, repair, upgrade, or inferred history. For governed writes, the workflow
-shows the complete target-pinned Provider preview and waits for explicit approval before applying
-that exact unchanged preview. A change to that target invalidates the preview; unrelated Store work
-does not. Tool availability never counts as consent.
+than automatic activation, repair, upgrade, or inferred history. For governed writes, the Provider
+retains the exact target-pinned preview and returns a compact envelope containing its
+`preview_id`, operations, diagnostics, and diff digest. Routine creates, replacements, progress,
+boards, and selected strategy or writer persistence apply without a second confirmation. A record
+deletion asks once. A change to a target still invalidates its preview; unrelated Store work does
+not.
 
 ## Next steps
 
