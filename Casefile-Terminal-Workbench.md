@@ -6,7 +6,7 @@ By default, the terminal workbench is observational: **Strategies**, **Boards**,
 read-only. Use it after the workflow has created an investigation, or to understand an existing one.
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.4.2#casefile -- --root "$CASEFILE_ROOT" tui
+nix run github:alsi-lawr/HUMANS.md/v0.4.3#casefile -- --root "$CASEFILE_ROOT" tui
 ```
 
 Choose a project and investigation, then use the numbered views:

@@ -2,7 +2,7 @@
 
 **Goal:** install only the plugins you need, then run the setup owned by that plugin.
 
-The published [`v0.4.2`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.2) marketplace
+The published [`v0.4.3`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.3) marketplace
 contains three independent plugins: [humans-md](Humans-md), [Casefile](Casefile), and [coding](Coding).
 Start with `humans-md` for the standing contract; add the others only when their jobs apply.
 
@@ -11,7 +11,7 @@ Start with `humans-md` for the standing contract; add the others only when their
 ### Codex
 
 ```sh
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.2
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.3
 codex plugin add humans-md@humans-md
 
 # Optional siblings
@@ -22,7 +22,7 @@ codex plugin add coding@humans-md
 ### Claude
 
 ```sh
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.2
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.3
 claude plugin install humans-md@humans-md --scope user
 
 # Optional siblings
@@ -37,17 +37,26 @@ and Codex model integration but did not ship or register an MCP executable. Vers
 native executables and registers one only after its setup succeeds. Updating the marketplace and
 plugin alone is therefore not a complete Casefile upgrade.
 
-The 0.4.2 MCP surface publishes exact tool input schemas, serves independent reads and previews
+The 0.4.3 MCP surface publishes exact tool input schemas, serves independent reads and previews
 concurrently, and checks preview freshness at the changed target rather than pinning the whole
 Store. It retains exact previews internally, returns compact review envelopes, and applies by
 `preview_id`. Routine work no longer creates a second confirmation; a record request or atomic
 batch containing a deletion asks once. Initial Codex writer selection is permitted before tickets
 exist when the new investigation already has its canonical empty progress log.
 
+Version 0.4.3 declares an explicit object root on every union tool schema. Strict clients that
+validate the complete `tools/list` response - Claude Code among them - previously rejected the
+whole listing over the union schemas and loaded no Casefile tools; 0.4.3 loads all 12. Codex
+accepted both forms. 0.4.3 also bundles the Codex model catalog with the package: setup carries
+Sol, Terra, Luna, Spark, and GPT-5.2, and refuses to install when Codex offers a model the
+packaged catalog does not carry. Reinstalling over an active Codex Casefile receipt needs no flag,
+and the `casefile-update` skill drives an in-place update on either host while keeping the
+pre-Casefile recovery state.
+
 ### Codex: clean upgrade
 
 Casefile 0.3.4 configured agent definitions by their versioned plugin-cache paths. Installing the
-0.4.2 package removes that old cache version before the new setup can replace those paths, which
+0.4.3 package removes that old cache version before the new setup can replace those paths, which
 causes missing-0.3.4-agent warnings if the integration is left active across the package swap.
 Avoid that gap by removing the old Casefile-owned integration before changing the marketplace ref:
 
@@ -59,7 +68,7 @@ Avoid that gap by removing the old Casefile-owned integration before changing th
 
 ```sh
 codex plugin marketplace remove humans-md
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.2
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.3
 
 # Repeat only for plugins you already use
 codex plugin add humans-md@humans-md
@@ -74,7 +83,7 @@ codex plugin add coding@humans-md
    it. Coding has no setup transaction.
 
 The uninstall-before-upgrade step removes the 0.3.4 integration receipt from active use, so the
-0.4.2 Casefile setup is a fresh binding. It does not remove or convert the selected planning Store.
+0.4.3 Casefile setup is a fresh binding. It does not remove or convert the selected planning Store.
 Existing current-v1 Casefile records stay in place.
 
 ### Already switched and seeing warnings
@@ -86,14 +95,14 @@ missing.
 
 If `casefile-codex-setup` is available, invoke it immediately, retain the installed V1 or V2
 multi-agent generation, select the absolute activated planning Store, review the preview, and apply
-it. The receipt-aware 0.4.2 setup replaces the stale agent paths and the warnings stop after Codex
+it. The receipt-aware 0.4.3 setup replaces the stale agent paths and the warnings stop after Codex
 restarts.
 
 If the warnings prevent the setup skill from loading, run the installed setup script directly. The
 following example preserves V1; change the option to `v2` only when the existing receipt used V2:
 
 ```sh
-plugin_root="$HOME/.codex/plugins/cache/humans-md/casefile/0.4.2"
+plugin_root="$HOME/.codex/plugins/cache/humans-md/casefile/0.4.3"
 python "$plugin_root/scripts/setup-codex.py" install \
   --plugin-root "$plugin_root" \
   --planning-root /absolute/path/to/activated-planning-store \
@@ -112,7 +121,7 @@ paths to remove. Replace the pinned marketplace snapshot and update only the plu
 
 ```sh
 claude plugin marketplace remove humans-md
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.2
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.3
 
 # Repeat only for plugins you already use
 claude plugin update humans-md@humans-md --scope user
@@ -131,12 +140,13 @@ humans-md's `claude-setup` if that plugin was updated; coding needs no setup tra
   `CLAUDE.md` contract and keeps recovery state; it does not configure Casefile.
 - **Casefile on Codex:** after installation, invoke `casefile-codex-setup` with one absolute
   activated planning Store. It binds the bundled executable as well as the selected model catalog,
-  multi-agent runtime, profiles, and roles. Model availability comes from Codex's supported
-  app-server protocol, not a debug command; Sol, Terra, Luna, and Spark must all be available.
-  Review its plan before applying it. Setup reads, merges, and rewrites existing `[features]` and
-  `[agents]` tables, and uninstall removes only Casefile-owned keys and tables even when Codex has
-  inserted another table, such as `[marketplaces.humans-md]`, inside the managed region. It never
-  replaces `AGENTS.md`.
+  multi-agent runtime, profiles, and roles. The model catalog ships inside the package; setup
+  lists Codex's models over the supported app-server protocol, injects pinned entries such as
+  Spark when an account does not list them, and refuses when Codex offers a model the catalog
+  does not carry. Review its plan before applying it. Setup owns its configuration keys and
+  tables outright: prior values on owned keys are replaced, and unowned keys and tables are
+  preserved byte-for-byte, including tables Codex inserts inside the managed region such as
+  `[marketplaces.humans-md]`. It never replaces `AGENTS.md`.
 - **Casefile on Claude:** invoke `casefile-claude-setup` with one absolute activated planning Store
   and review its plan before applying it.
 - **coding on either host:** the installed package supplies its skills; no separate setup transaction
@@ -153,16 +163,16 @@ The Casefile package contains its complete supported executable matrix. Setup de
 verifies the source-bound artifact manifest and selected SHA-256, copies the executable atomically
 to a stable versioned user path, probes its identity, Provider contract, and 12 MCP tools, then
 registers the exact absolute command and planning root. Unsupported hosts, invalid roots, tampered
-artifacts, incompatible executables, and existing unowned `casefile` MCP bindings refuse before a
-durable binding is left behind. Upgrades install side-by-side before switching; uninstall removes
+artifacts, and incompatible executables refuse before a durable binding is left behind. Claude
+setup also refuses an existing unowned `casefile` MCP binding; Codex setup owns its
+`[mcp_servers.casefile]` table outright and replaces it. Upgrades install side-by-side before switching; uninstall removes
 only receipt-owned bindings and binaries.
 
-Codex model discovery runs in a private configuration-free home, so project configuration and the
-active Casefile-owned catalog cannot be mistaken for service availability. The app-server result
-must match the fresh Codex cache used to construct Casefile's catalog. Safe file authentication and
-environment API-key authentication are supported; keyring-only homes fail closed rather than
-copying home-derived credentials. Scheduled checks without authenticated discovery report that
-availability is unknown and leave drift issues untouched.
+Codex model discovery lists models over the app-server protocol in the user's normal home.
+Pinned catalog targets are injected into the listing when the account does not offer them, so an
+account-gated model such as Spark does not block install or read as upstream drift. The scheduled
+drift check applies the same pinning policy and reports models Codex offers that the packaged
+catalog does not carry.
 
 MCP runtime startup uses `casefile mcp-package --planning-root <absolute-root>` directly and needs
 no Cargo, Rust, Python, Node, network, or `PATH` lookup. At the 0.4.0 candidate boundary, Codex
@@ -192,7 +202,7 @@ remain optional operator-facing uses of the same CLI.
 With Nix available, run the released CLI without building the repository yourself:
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.4.2#casefile -- --help
+nix run github:alsi-lawr/HUMANS.md/v0.4.3#casefile -- --help
 ```
 
 For the normal workflow, start with [Start and run a Casefile](Start-and-Run-a-Casefile). That guide

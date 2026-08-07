@@ -39,12 +39,12 @@ Set the root of your centralized planning Store before using the optional workbe
 
 ```sh
 export CASEFILE_ROOT="$HOME/dev/agent-planning"
-nix run github:alsi-lawr/HUMANS.md/v0.4.2#casefile -- --root "$CASEFILE_ROOT" check
+nix run github:alsi-lawr/HUMANS.md/v0.4.3#casefile -- --root "$CASEFILE_ROOT" check
 ```
 
 The CLI reads the Store and reports its diagnostics. The governed workflow creates the records under
 `projects/<project>/investigations/<date>-<slug>/`; see the
-[record layout](https://github.com/alsi-lawr/HUMANS.md/blob/v0.4.2/casefile/casefile-workflow/schemas/investigation-layout.md)
+[record layout](https://github.com/alsi-lawr/HUMANS.md/blob/v0.4.3/casefile/casefile-workflow/schemas/investigation-layout.md)
 when you need the schema, not as a starting checklist.
 
 Activated current-v1 Stores work in place; Casefile does not convert them. Unactivated, invalid,
