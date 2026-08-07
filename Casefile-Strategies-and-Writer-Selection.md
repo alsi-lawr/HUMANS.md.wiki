@@ -180,7 +180,7 @@ and asks for a new choice; it never substitutes another model.
 Open **Strategies** in either workbench to see the selected matrices and writer binding:
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.4.3#casefile -- --root "$CASEFILE_ROOT" tui
+nix run github:alsi-lawr/HUMANS.md/v0.4.4#casefile -- --root "$CASEFILE_ROOT" tui
 ```
 
 In the terminal, press `5` for **Strategies**. In the browser, open the selected project and
