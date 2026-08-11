@@ -2,7 +2,7 @@
 
 **Goal:** install only the plugins you need, then run the setup owned by that plugin.
 
-The published [`v0.4.4`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.4) marketplace
+The published [`v0.4.9`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.9) marketplace
 contains three independent plugins: [humans-md](Humans-md), [Casefile](Casefile), and [coding](Coding).
 Start with `humans-md` for the standing contract; add the others only when their jobs apply.
 
@@ -11,7 +11,7 @@ Start with `humans-md` for the standing contract; add the others only when their
 ### Codex
 
 ```sh
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.4
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.9
 codex plugin add humans-md@humans-md
 
 # Optional siblings
@@ -22,7 +22,7 @@ codex plugin add coding@humans-md
 ### Claude
 
 ```sh
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.4
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.9
 claude plugin install humans-md@humans-md --scope user
 
 # Optional siblings
@@ -68,7 +68,7 @@ Avoid that gap by removing the old Casefile-owned integration before changing th
 
 ```sh
 codex plugin marketplace remove humans-md
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.4
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.9
 
 # Repeat only for plugins you already use
 codex plugin add humans-md@humans-md
@@ -102,7 +102,7 @@ If the warnings prevent the setup skill from loading, run the installed setup sc
 following example preserves V1; change the option to `v2` only when the existing receipt used V2:
 
 ```sh
-plugin_root="$HOME/.codex/plugins/cache/humans-md/casefile/0.4.4"
+plugin_root="$HOME/.codex/plugins/cache/humans-md/casefile/0.4.9"
 python "$plugin_root/scripts/setup-codex.py" install \
   --plugin-root "$plugin_root" \
   --planning-root /absolute/path/to/activated-planning-store \
@@ -202,7 +202,7 @@ remain optional operator-facing uses of the same CLI.
 With Nix available, run the released CLI without building the repository yourself:
 
 ```sh
-nix run github:alsi-lawr/HUMANS.md/v0.4.4#casefile -- --help
+nix run github:alsi-lawr/HUMANS.md/v0.4.9#casefile -- --help
 ```
 
 For the normal workflow, start with [Start and run a Casefile](Start-and-Run-a-Casefile). That guide
