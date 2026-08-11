@@ -9,7 +9,7 @@ Casefile workflow.
 
 ## Set up the standing contract
 
-1. [Install `humans-md`](Installation-and-Setup) from the `v0.4.4` marketplace.
+1. [Install `humans-md`](Installation-and-Setup) from the marketplace.
 2. In Codex, invoke `codex-setup`; in Claude, invoke `claude-setup`.
 3. Review the displayed preview before approving the apply step, then restart the host if prompted.
 
