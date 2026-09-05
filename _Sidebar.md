@@ -16,6 +16,7 @@
 - [Use the terminal workbench](Casefile-Terminal-Workbench)
 - [Use the browser workbench](Casefile-Browser-Workbench)
 - [Track ticket progress and boards](Casefile-Ticket-Progress)
+- [Mutation and format compatibility](Casefile-Mutation-and-Format-Compatibility)
 
 ## Research
 

@@ -2,7 +2,7 @@
 
 **Goal:** install only the plugins you need, then run the setup owned by that plugin.
 
-The published [`v0.4.9`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.4.9) marketplace
+The published [`v0.6.0`](https://github.com/alsi-lawr/HUMANS.md/releases/tag/v0.6.0) marketplace
 contains three independent plugins: [humans-md](Humans-md), [Casefile](Casefile), and [coding](Coding).
 Start with `humans-md` for the standing contract; add the others only when their jobs apply.
 
@@ -11,7 +11,7 @@ Start with `humans-md` for the standing contract; add the others only when their
 ### Codex
 
 ```sh
-codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.4.9
+codex plugin marketplace add alsi-lawr/humans-md-marketplace --ref v0.6.0
 codex plugin add humans-md@humans-md
 
 # Optional siblings
@@ -22,13 +22,25 @@ codex plugin add coding@humans-md
 ### Claude
 
 ```sh
-claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.4.9
+claude plugin marketplace add alsi-lawr/humans-md-marketplace@v0.6.0
 claude plugin install humans-md@humans-md --scope user
 
 # Optional siblings
 claude plugin install casefile@humans-md --scope user
 claude plugin install coding@humans-md --scope user
 ```
+
+## Upgrading to v0.6.0
+
+Casefile v0.6.0 introduces Provider protocol 3 and file-scoped mutation coordination. After updating
+the Casefile plugin, run its receipt-backed `casefile-update` setup against your existing absolute
+planning root and selected multi-agent runtime. Review the setup preview before applying it, and
+restart the host afterward so its existing MCP process loads the new runtime. Updating the plugin
+cache alone does not update an already running MCP server.
+
+New Casefile reads supported older planning formats and schema 1 strategy history; new history is
+schema 2. Older Casefile versions need not read schema 2. No bulk history rewrite is required. See
+[mutation and format compatibility](Casefile-Mutation-and-Format-Compatibility).
 
 ## Upgrading from 0.3.4
 
